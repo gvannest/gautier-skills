@@ -1,5 +1,5 @@
 {
-  "description": "Diagrams-first explanation rule: full rule at session start and after compaction, one-line reminder on every prompt.",
+  "description": "Diagrams-first explanation rule (Excalidraw MCP App, Mermaid fallback): full rule at session start and after compaction, one-line reminder on every prompt.",
   "hooks": {
     "SessionStart": [
       {
