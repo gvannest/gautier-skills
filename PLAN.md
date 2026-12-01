@@ -102,3 +102,10 @@ Manual test: React session doesn't suggest RN skills; niche skills only via `/na
 ## Unresolved
 - Non-official dep marketplaces must be declared per project? (Phase 2)
 - Codex reads Claude marketplace format? (Phase 4)
+
+## Phase 6: other harnesses ✅ (2026-12-01)
+- [x] `harness/install.sh`: profiles/packs → `npx skills add` (skills into `.agents/skills`, read by Codex, OpenCode, Pi, Cursor, Gemini CLI) + `npx add-mcp` (MCP configs) + diagrams-first rule as a marked block in `AGENTS.md`/`GEMINI.md`
+- [x] Tested at project scope in scratch repos: every pack installs (notes, design, react-nextjs, react, security, callstack, vercel, vercel-react-native, nextjs, impeccable, pstack, railway, postgres, playwright); rule block idempotent
+- Vercel skills are named `vercel-*` in their SKILL.md, so no clash with own `react-best-practices`
+- `github` skipped: add-mcp drops `--bearer-token-env` for these agents → server without auth
+- Not verified: a live session in each harness listing the skills; `-g` global scope (sandbox blocks writing to ~/.codex etc.)

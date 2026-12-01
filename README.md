@@ -1,6 +1,6 @@
 # gautier-skills
 
-My agent skills, published as a Claude Code plugin marketplace. Each skill set is a pack, and each project turns on only the packs it needs.
+My agent skills, published as a Claude Code plugin marketplace. Each skill set is a pack, and each project turns on only the packs it needs. For Codex, OpenCode, Pi, Cursor and Gemini CLI, use the installer described in [Other harnesses](#other-harnesses).
 
 ## Packs
 
@@ -112,16 +112,35 @@ Packs reference keys by variable name only; values never go in this repo.
 
 The desktop app doesn't read shell files like `.zshrc`, so put laptop values in `~/.claude/settings.json`.
 
-## Codex
+## Other harnesses
 
-Codex reads the same marketplace file:
+[`harness/install.sh`](harness/install.sh) installs packs into Codex, OpenCode, Pi, Cursor and Gemini CLI. It uses the same profile names as cloud ([`cloud/profiles/`](cloud/profiles/)) or single pack names, and works per project by default:
 
 ```bash
-codex plugin marketplace add gvannest/gautier-skills
-codex plugin add design@gautier-skills
+git clone https://github.com/gvannest/gautier-skills.git ~/gautier-skills
+cd ~/code/my-app
+~/gautier-skills/harness/install.sh react-nextjs design
 ```
 
-Codex ignores plugin `dependencies`, so the bundle packs install empty there. Install the upstream plugin directly instead, such as `codex plugin add mattpocock-skills@claude-plugins-official`. Codex plugins apply everywhere, not per project.
+Each part of a pack goes where those harnesses read it:
+
+| Pack part | Tool | Lands in (project scope) |
+|---|---|---|
+| Skills, own and upstream | [`npx skills`](https://github.com/vercel-labs/skills) | `.agents/skills/` (all five read it), plus `skills-lock.json` |
+| MCP servers (`context7`, `postgres`, `playwright`) | [`npx add-mcp`](https://github.com/neon-solutions/add-mcp) | `.codex/config.toml`, `opencode.jsonc`, `.pi/mcp.json`, `.cursor/mcp.json`, `.gemini/settings.json` |
+| Diagrams-first rule (`mermaid`) | the script itself | a marked block in `AGENTS.md` and `GEMINI.md`, replaced on rerun |
+
+Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`, the rule in each agent's global instructions file; Cursor has none, so paste it into its settings). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
+
+Bundles are resolved to their upstream repos inside the script, so keep its `install_pack` table in step with `marketplace.json` when you add a pack. Update installed skills with `npx skills update`.
+
+What doesn't carry over from Claude Code:
+
+- **Hooks**: the other harnesses have no shared hook format, so the diagrams-first rule lives in `AGENTS.md` instead. It's read once at session start, with no reminder on every message.
+- **Secrets in MCP configs**: `add-mcp` can't point these agents at an env var, so `context7` installs anonymous (lower rate limits), and `github` is skipped. Add GitHub's server with each agent's own token setting.
+- **pstack agents**: only pstack's skills install.
+
+Codex can also read the marketplace directly (`codex plugin marketplace add gvannest/gautier-skills`), but it ignores plugin `dependencies`, so bundle packs install empty that way. The installer covers them.
 
 ## License
 
