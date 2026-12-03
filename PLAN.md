@@ -81,7 +81,8 @@ Manual test: open Codex, ask for mermaid diagram / React review → skill used.
 - [x] Profiles moved into repo: `cloud/profiles/{notes,react-native,go}.env`; env script is 3 lines with `PROFILE=<name>`. Both new profiles simulated clean (RN 12 plugins, Go 9)
 - [x] `PROFILE` accepts several names; packs deduped
 - [x] Profiles split into core (go, react-native, notes) + extras (pocock, design, impeccable, mermaid); one environment per combination (option A; per-session enable/disable rejected for now). Simulated: `go` → 6 plugins, `react-native impeccable design pocock` → 12
-- [ ] Create environments (user): Go, Go + design, React Native, React Native + design; switch Notes env to the 3-line script
+- [x] Removed later (2026-12-03): `go` cloud profile; Gautier dropped Go (focus: JS/TS, Python, Rust)
+- [ ] Create environments (user): React Native, React Native + design; switch Notes env to the 3-line script
 
 Unknowns only a real cloud session answers: `claude` on PATH during setup? VM user-scope plugins load? GitHub clone allowed under Limited network?
 

@@ -20,7 +20,6 @@ Core profiles hold what a kind of work always needs. Extras are single packs to 
 
 | `PROFILE` | Packs | Kind |
 |---|---|---|
-| `go` | security, mermaid, context7 | core |
 | `react-native` | callstack, vercel-react-native, react, mermaid, context7 | core |
 | `react-nextjs` | vercel, nextjs, react, mermaid, context7 | core |
 | `notes` | pocock, mermaid, context7 | core |
@@ -38,8 +37,6 @@ Combine them by listing names in quotes. Each pack installs once. Since an envir
 
 | Environment | `PROFILE` |
 |---|---|
-| Go | `"go"` |
-| Go + design | `"go design pocock"` |
 | React Native | `"react-native"` |
 | React Native + design | `"react-native impeccable design pocock"` |
 | Next.js | `"react-nextjs"` |

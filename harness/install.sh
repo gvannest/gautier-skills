@@ -5,7 +5,7 @@
 #
 #   harness/install.sh [options] <profile|pack>...
 #
-#   <profile>   a name from cloud/profiles/ (notes, go, react-native, ...)
+#   <profile>   a name from cloud/profiles/ (notes, react-native, ...)
 #   <pack>      a single pack name (design, mermaid, context7, ...)
 #
 #   -g, --global      install for the user instead of the current project

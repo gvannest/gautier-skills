@@ -3,10 +3,10 @@
 # A cloud environment's setup script sets PROFILE, then runs this file.
 # See cloud/README.md.
 #
-#   PROFILE=go            loads cloud/profiles/go.env, which sets:
+#   PROFILE=notes         loads cloud/profiles/notes.env, which sets:
 #     PACKS                 packs from gautier-skills
 #     EXTRA_MARKETPLACES    GitHub repos of marketplaces some bundles need
-#   PROFILE="go notes"    loads several profiles and installs all their packs
+#   PROFILE="notes design" loads several profiles and installs all their packs
 #
 # PACKS and EXTRA_MARKETPLACES can also be set directly, alone or on top of
 # PROFILE.
