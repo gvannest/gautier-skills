@@ -28,7 +28,6 @@ Core profiles hold what a kind of work always needs. Extras are single packs to 
 | `impeccable` | impeccable | extra |
 | `pstack` | pstack | extra |
 | `mermaid` | mermaid | extra |
-| `tutor` | tutor | extra |
 | `postgres` | postgres (pg-aiguide router skill + docs MCP server) | extra |
 
 A profile whose pack brings a remote MCP server needs that server's host in the environment's allowed domains, since **Limited** network access only reaches the default allowlist. Every core profile includes `context7`, so allow `mcp.context7.com` in each environment; for `postgres`, also allow `mcp.tigerdata.com`.

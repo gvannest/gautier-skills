@@ -21,11 +21,6 @@
       "description": "Choosing, writing and reviewing Mermaid diagrams."
     },
     {
-      "name": "tutor",
-      "source": "./plugins/tutor",
-      "description": "Socratic tutoring to mastery: diagnostic placement, skill map, spaced review and final assessment."
-    },
-    {
       "name": "pocock",
       "source": "./plugins/pocock",
       "description": "Bundle: Matt Pocock's engineering and productivity skills, from Anthropic's official marketplace."

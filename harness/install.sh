@@ -84,7 +84,6 @@ install_pack() {
     design)  skills "$OWN" architecture-workbench engineering-design gautier-high-level-design gautier-implement-feature ;;
     react)   skills "$OWN" react-best-practices ;;
     mermaid) skills "$OWN" mermaid-diagrams; RULE=1 ;;
-    tutor)   skills "$OWN" socratic-tutor ;;
     pocock)  skills mattpocock/skills '*' ;;
     railway) skills https://github.com/railwayapp/railway-skills/tree/main/plugins/railway '*' ;;
     security) skills trailofbits/skills-curated openai-security-best-practices openai-security-ownership-map ;;

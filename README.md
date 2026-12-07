@@ -11,7 +11,6 @@ Own skills:
 | `design` | architecture-workbench, engineering-design, gautier-high-level-design, gautier-implement-feature |
 | `react` | react-best-practices |
 | `mermaid` | mermaid-diagrams, plus a diagrams-first rule (see below) |
-| `tutor` | socratic-tutor |
 
 Third-party skills, always fetched from their authors (nothing is copied here):
 
