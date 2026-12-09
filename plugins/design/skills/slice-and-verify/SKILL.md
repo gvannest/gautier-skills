@@ -109,6 +109,9 @@ deterministic as possible. What follows is the approach so far, open to better m
 - **Real dependencies we control** (database, storage, queues) run in containers (Testcontainers).
   **Mocks only for third parties we do not control and that offer no test or sandbox environment:**
   a stateful mock covering only the endpoints used, plus a contract check against the real API.
+- **A fresh agent runs the verification:** one that has only the slice specification and the
+  verification skill, never the context of the agent that developed the slice. The developing agent
+  does not accept its own work.
 - **Always a proof**, captured to a dated folder and summarised in the pull request, in the form
   that best shows the result. Examples: a video or screenshots for a UI; recorded requests and
   responses plus the side effects in storage for an API; the command, exit code and changed rows or
@@ -129,7 +132,7 @@ verification, model checking.
 - An agent develops the whole slice from its specification, verification tools before feature code,
   then the thinnest use case end to end, then the rest; the exact order is for the slice
   specification to decide.
-- The agent proves the slice with the verification skill and reviews it against its specification:
+- A fresh agent (section 6) proves the slice with the verification skill and reviews it against its specification:
   every acceptance criterion met and proven, the architecture guards green, the evidence in the pull
   request.
 - When development teaches something that changes the specification, update the specification first,
