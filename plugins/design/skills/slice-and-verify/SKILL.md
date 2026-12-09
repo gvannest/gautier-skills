@@ -74,6 +74,17 @@ flowchart TB
 Then, before any implementation, three discussions (sections 5 to 7), each written into the slice
 specification.
 
+Their outcome can be written in two ways, chosen per slice, alone or together:
+
+- **In natural language and diagrams**, in the slice specification.
+- **In code, in files the developing agent cannot change**: the code design and architecture as types,
+  interfaces, module boundaries and seams; the verification setup (harness, mocks, journeys); the
+  testing strategy as tests written up front. The agent implements against them. They are protected by
+  the means available (for example permission rules of the agent's harness, code owners requiring the
+  person's approval, a check that fails when they change), and changing them needs the person's approval.
+
+Code is a possibility, not an obligation.
+
 ## 5. Code design and architecture
 
 These points are a starting set, not a checklist: raise whatever else the slice needs.
