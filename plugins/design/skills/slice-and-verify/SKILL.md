@@ -1,6 +1,6 @@
 ---
 name: slice-and-verify
-description: Use when starting a project or a feature, or planning what to build next. Splits project into features, features into vertical slices and slices into atomic tickets, detailing only the first of each level (no waterfall), and puts the verification layer first so agents can prove their work.
+description: Use when starting a project or a feature, or planning what to build next. Splits project into features, features into vertical slices, slices into phases and phases into atomic tickets, detailing only the first feature and its first slice (no waterfall), and puts the verification layer first so agents can prove their work.
 ---
 
 # Slice and verify
@@ -33,15 +33,21 @@ flowchart TB
     P["Project"] --> F1["Feature 1: split into slices"]
     P --> F2["Feature 2: one line"]
     P --> F3["Feature 3: one line"]
-    F1 --> S1["Slice 1: split into atomic tickets"]
+    F1 --> S1["Slice 1: split into phases"]
     F1 --> S2["Slice 2: one line"]
     F1 --> S3["Slice 3: one line"]
-    S1 --> T["Tickets 1.1.1, 1.1.2, ..."]
+    S1 --> Ph1["Phase 1.1: split into tickets"]
+    S1 --> Ph2["Phase 1.2: split into tickets"]
+    Ph1 --> T1["Tickets 1.1.1, 1.1.2, ..."]
+    Ph2 --> T2["Tickets 1.2.1, 1.2.2, ..."]
 ```
 
-- Project → features → vertical slices → atomic tickets.
-- Split only the first of each level: the first feature into slices, its first slice into tickets.
-  Every other feature and slice stays a one-line outline.
+- Project → features → vertical slices → phases → atomic tickets. Tickets come only from phases,
+  never straight from a slice.
+- Split only the first of each level: the first feature into slices, its first slice into phases,
+  and that slice's phases into tickets. Every other feature and slice stays a one-line outline.
+- A phase is an ordered step inside a slice with a result that can be proven on its own (section 4
+  gives the usual order). It holds a handful of tickets.
 - Re-plan when a slice is done: decompose the next slice (or the next feature) then, with what the
   previous one taught. Product, features and priorities change as we discover things; detailed tickets
   for later work are waste.
@@ -51,7 +57,7 @@ flowchart TB
 - A ticket is atomic: one reviewable change, one pull request, ordered by its number, with native
   "blocked by" links for real dependencies only.
 
-## 4. Order inside a slice: verification first
+## 4. Phases of a slice: verification first
 
 1. **Verification layer**, before any feature code:
    - one command runs every check (format, lint, types, tests, dead code);
