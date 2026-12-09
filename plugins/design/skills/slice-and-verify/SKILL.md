@@ -76,6 +76,8 @@ specification.
 
 ## 5. Code design and architecture
 
+These points are a starting set, not a checklist: raise whatever else the slice needs.
+
 - **Architecture diagram of the slice:** the modules it creates or changes and how they integrate
   with the existing application.
 - **Read the existing application first:** its modules, their boundaries, its conventions.
@@ -84,19 +86,19 @@ specification.
   much behaviour behind it).
 - **Dependencies:** between modules, and with external systems; new libraries or tools, each
   justified, at a current version.
-- **Architecture style, per module, chosen for what it does:** a CRUD module straight to the
-  database; a functional core with an imperative shell where there is decision logic; ports and
-  adapters where an external system must be swappable or tested; or another style the case calls for.
+- **Architecture style, per module, chosen for what it does.** The discussion is open: any style
+  can fit, including ones not named here. Examples only: a CRUD module straight to the database, a
+  functional core with an imperative shell, ports and adapters.
 - **Guarding the architecture:** how its correctness is checked deterministically, and how it is
-  kept from changing without notice and without a human accepting. For example: dependency and
-  boundary rules checked in CI (allowed imports between modules, layers), architecture tests, the
-  architecture recorded as a decision (ADR), changes to those rules requiring human approval
-  (code owners, a protected rules file).
+  kept from changing without notice and without a human accepting. Look for the best means
+  available for the stack; examples only: dependency and boundary rules checked in CI, architecture
+  tests, human approval required on changes to those rules.
 
 ## 6. Verification strategy
 
-How the agent proves that the slice works as expected, by driving it as a user or a client would:
-a browser, an HTTP API, a CLI, a job, whatever the slice exposes. As deterministic as possible.
+How the agent proves that the slice works as expected, by driving it as a user or a client would,
+through whatever the slice exposes (for example a browser, an HTTP API, a CLI, a job). As
+deterministic as possible. What follows is the approach so far, open to better means.
 
 - A project verification skill, generated with pstack's `create-verification-skill` and kept current
   with `maintain-verification-skill`: set up the environment from empty (and how to know it is
@@ -107,19 +109,20 @@ a browser, an HTTP API, a CLI, a job, whatever the slice exposes. As determinist
 - **Real dependencies we control** (database, storage, queues) run in containers (Testcontainers).
   **Mocks only for third parties we do not control and that offer no test or sandbox environment:**
   a stateful mock covering only the endpoints used, plus a contract check against the real API.
-- **Always a proof**, captured to a dated folder and summarised in the pull request: UI as a video or
-  screenshots of each step and the end state; API as recorded requests and responses plus the side
-  effects checked in storage and the trace ids; job or CLI as the command, exit code, output and the
-  rows or files it changed.
+- **Always a proof**, captured to a dated folder and summarised in the pull request, in the form
+  that best shows the result. Examples: a video or screenshots for a UI; recorded requests and
+  responses plus the side effects in storage for an API; the command, exit code and changed rows or
+  files for a job or CLI.
 - Drive the real entry point, never internal functions or test-only endpoints. Never weaken a journey
   to make it pass.
 
 ## 7. Testing strategy
 
-Which kinds of tests make this slice robust, chosen per module and per risk, each with a reason:
-unit, integration, end-to-end, property-based, fuzzing, metamorphic, mutation testing, formal
-verification, model checking, or others. Say what each one protects (an invariant, a boundary, a
-parser, a concurrency rule) and where it runs (locally, in CI, scheduled).
+Which kinds of tests make this slice robust, chosen per module and per risk, each with a reason,
+what it protects and where it runs. Search widely, including techniques that are new or unfamiliar
+to the person, and propose the ones worth their cost. The field is open; examples only: unit,
+integration, end-to-end, property-based, fuzzing, metamorphic, mutation testing, formal
+verification, model checking.
 
 ## 8. Develop and review the slice
 
