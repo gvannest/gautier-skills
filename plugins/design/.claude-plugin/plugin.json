@@ -1,6 +1,6 @@
 {
   "name": "design",
-  "description": "Technical and architecture design: design slices, high-level design, engineering design, architecture workbench, design implementation, feature implementation.",
+  "description": "Technical and architecture design: design slices, high-level design, engineering design, architecture workbench, design implementation, feature implementation, slicing a project into features, slices and tickets with verification first.",
   "author": {
     "name": "Gvanns"
   },
