@@ -8,7 +8,7 @@ Own skills:
 
 | Pack | Skills |
 |---|---|
-| `design` | architecture-workbench, engineering-design, gautier-high-level-design, gautier-implement-feature, slice-and-verify |
+| `design` | engineering-design, gautier-implement-feature, slice-and-verify |
 | `react` | react-best-practices |
 | `mermaid` | mermaid-diagrams, plus a diagrams-first rule (see below) |
 

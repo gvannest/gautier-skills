@@ -8,7 +8,7 @@
     {
       "name": "design",
       "source": "./plugins/design",
-      "description": "Technical and architecture design: design slices, high-level design, engineering design, architecture workbench, design implementation, feature implementation."
+      "description": "Technical design: slicing a project into features, slices and tickets with verification first, engineering design, feature implementation."
     },
     {
       "name": "react",
