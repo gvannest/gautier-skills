@@ -1,15 +1,26 @@
 ---
 name: slice-and-verify
-description: Use when starting a project or a feature, or planning what to build next. Splits a project into features and the first feature into vertical slices, then specifies only the first slice thoroughly (result, acceptance checks, how the work is verified, design, build order) so one agent builds and reviews the whole slice. No tickets, no waterfall; the verification layer comes first so agents can prove their work.
+description: Use when starting a project or a feature, or planning what to build next. Splits a project into features and the first feature into vertical slices, specifies only the first slice thoroughly (behaviour, use cases, acceptance criteria, technical design), then settles with the person, before any code, the code design and architecture (and how it is guarded), the verification strategy and the testing strategy, so an agent develops and reviews the whole slice. No tickets, no waterfall.
 ---
 
 # Slice and verify
 
 Plan enough to start, never more. The unit of work for an agent is a **vertical slice**, not a ticket:
-tickets suited human coding; an agent builds and reviews a whole slice from one thorough
-specification. Build the tools that prove the work before the work. Every step below ends with a
-decision written down (where the project keeps decisions), with the date and the person's own words,
-and with what it replaces.
+tickets suited human coding; an agent develops and reviews a whole slice from one thorough
+specification. Every step below is a discussion with the person and ends with a decision written down
+(where the project keeps decisions), with the date and the person's own words, and with what it
+replaces.
+
+```mermaid
+flowchart LR
+    pb["1. Problem"] --> so["2. Solutions"]
+    so --> dc["3. Features → slices"]
+    dc --> sp["4. Slice specification"]
+    sp --> ar["5. Code design<br/>and architecture"]
+    ar --> ve["6. Verification<br/>strategy"]
+    ve --> te["7. Testing<br/>strategy"]
+    te --> bu["8. Develop and<br/>review the slice"]
+```
 
 ## 1. Shared understanding of the problem
 
@@ -26,7 +37,7 @@ until the person confirms the problem statement.
   them on what the problem needs now, not on a feature that may come later.
 - Check every fact a solution rests on (vendor limits, versions, release status) in current
   documentation, and list what is still to test on the real systems.
-- Design the chosen solution with the `engineering-design` skill. Write it as a solution note.
+- Write the chosen solution as a solution note.
 
 ## 3. Rolling-wave decomposition, down to the slice
 
@@ -35,7 +46,7 @@ flowchart TB
     P["Project"] --> F1["Feature 1 (first priority):<br/>split into slices"]
     P --> F2["Feature 2: one line"]
     P --> F3["Feature 3: one line"]
-    F1 --> S1["Slice 1: full specification<br/>(section 4), built by one agent"]
+    F1 --> S1["Slice 1: specified and designed<br/>(sections 4 to 7)"]
     F1 --> S2["Slice 2: one line"]
     F1 --> S3["Slice 3: one line"]
 ```
@@ -43,85 +54,97 @@ flowchart TB
 - Project → features → vertical slices. Decomposition stops at the slice: no tickets.
 - Take the first feature by priority and split it into slices. Every other feature stays a one-line
   outline.
-- Specify only the first slice, thoroughly. Every other slice stays a one-line outline.
+- Specify and design only the first slice, thoroughly. Every other slice stays a one-line outline.
 - Re-plan when a slice is done: specify the next slice (or split the next feature) then, with what
-  the previous one taught. Product, features and priorities change as we discover things; detailed
-  specifications for later work are waste.
-- A vertical slice is a usable result for a user, crossing every layer it needs, small enough for one
-  agent to build and review in one go, large enough to be worth proving end to end.
+  the previous one taught. Detailed specifications for later work are waste.
+- A vertical slice is a usable result for a user, crossing every layer it needs.
 
-## 4. The slice specification
+## 4. Slice specification: product and technical design
 
-Written before any code, agreed with the person, kept in one place (the slice's issue or note). It
-is the agent's whole brief, so it must stand on its own:
+- **Behaviour and use cases:** a user story, what the user can do at the end that they could not
+  before, the use cases step by step.
+- **Definition of done and acceptance criteria:** "it works if ...", each one provable. A criterion
+  that cannot be reproduced on purpose in the real world (a modified or deleted record at a third
+  party) becomes an automated test on modified fixtures.
+- **Technical design:** how the slice works within the existing system, with a diagram; data model,
+  edge cases and errors, what is out of scope. The `engineering-design` skill fits.
+- **Documentation** the developing agent will need (links checked to resolve, current versions) and
+  **open questions**.
 
-- **Result for the user:** a user story and what they can do at the end that they could not before.
-- **Acceptance checks:** "it works if ...", each one provable. A check that cannot be reproduced on
-  purpose in the real world (a modified or deleted record at a third party) becomes an automated test
-  on modified fixtures.
-- **Verification:** how the agent proves its work (section 5): which dependencies run in containers,
-  which third parties are mocked and why, the end-to-end tests, the journeys and their proof.
-- **Design:** the solution with a diagram, data model, boundaries, edge cases and errors, what is out
-  of scope.
-- **Build order** inside the slice, verification first:
-  1. **Verification layer**, before any feature code: one command runs every check (format, lint,
-     types, tests, dead code); real dependencies we control (database, storage, queues) in containers
-     (Testcontainers); mocks only for third parties we do not control **and** that offer no test or
-     sandbox environment (a stateful mock server covering only the endpoints used, plus a contract
-     check against the real API: official spec, or shapes recorded from the real API, never values);
-     an end-to-end harness that runs the real entry point, with the slice's end-to-end tests written
-     now and expected to fail; a project verification skill (section 5).
-  2. **One use case, locally:** the thinnest path that delivers the result on a laptop; the first
-     end-to-end test turns green.
-  3. **The same use case in production:** CI, image, deployment, secrets, observability. Never a
-     phase of infrastructure before there is a working use case.
-  4. **Widen:** the remaining behaviours of the slice.
-  5. **Failures and proof:** failure paths, alerts, and the acceptance checks on the real system.
-- **Documentation:** links the agent needs (checked to resolve), current versions.
-- **Open questions** to settle with the person before or during the build.
+Then, before any implementation, three discussions (sections 5 to 7), each written into the slice
+specification.
 
-## 5. The verification skill and proof
+## 5. Code design and architecture
 
-Generate it with pstack's `create-verification-skill` (adapt its output folder to the harnesses used),
-then keep it current with `maintain-verification-skill`.
+- **Architecture diagram of the slice:** the modules it creates or changes and how they integrate
+  with the existing application.
+- **Read the existing application first:** its modules, their boundaries, its conventions.
+- **Modules:** new module or change to an existing one; boundaries between the elements of the
+  slice; the seams (where behaviour can be swapped or tested); the deep modules (small interface,
+  much behaviour behind it).
+- **Dependencies:** between modules, and with external systems; new libraries or tools, each
+  justified, at a current version.
+- **Architecture style, per module, chosen for what it does:** a CRUD module straight to the
+  database; a functional core with an imperative shell where there is decision logic; ports and
+  adapters where an external system must be swappable or tested; or another style the case calls for.
+- **Guarding the architecture:** how its correctness is checked deterministically, and how it is
+  kept from changing without notice and without a human accepting. For example: dependency and
+  boundary rules checked in CI (allowed imports between modules, layers), architecture tests, the
+  architecture recorded as a decision (ADR), changes to those rules requiring human approval
+  (code owners, a protected rules file).
 
-- **Sections:** launch from empty state (and how to know it is ready), doctor (read-only: is this
-  instance worth driving?), drive (helpers shipped with the skill, each with its invocation), evidence,
-  cleanup (stop only what it started; evidence survives).
+## 6. Verification strategy
+
+How the agent proves that the slice works as expected, by driving it as a user or a client would:
+a browser, an HTTP API, a CLI, a job, whatever the slice exposes. As deterministic as possible.
+
+- A project verification skill, generated with pstack's `create-verification-skill` and kept current
+  with `maintain-verification-skill`: set up the environment from empty (and how to know it is
+  ready), check it is worth driving, drive it with helpers shipped with the skill, capture evidence,
+  clean up only what it started.
 - **Journey map:** one file per user journey, so an agent can run a deterministic verification of a
   given journey. The slice adds the files of the journeys it creates.
-- **Always a proof**, captured to a dated folder and summarised in the pull request:
-  - UI: a video of the browser or screenshots of each step and of the end state;
-  - API: the recorded requests and responses (method, path, status, body), plus the side effects
-    checked in storage before and after, plus the trace or request ids;
-  - job or CLI: the command, exit code, output summary, and the rows or files it changed.
-- Drive the real entry point, never internal functions or test-only endpoints. Never weaken a journey to
-  make it pass.
+- **Real dependencies we control** (database, storage, queues) run in containers (Testcontainers).
+  **Mocks only for third parties we do not control and that offer no test or sandbox environment:**
+  a stateful mock covering only the endpoints used, plus a contract check against the real API.
+- **Always a proof**, captured to a dated folder and summarised in the pull request: UI as a video or
+  screenshots of each step and the end state; API as recorded requests and responses plus the side
+  effects checked in storage and the trace ids; job or CLI as the command, exit code, output and the
+  rows or files it changed.
+- Drive the real entry point, never internal functions or test-only endpoints. Never weaken a journey
+  to make it pass.
 
-## 6. Building and reviewing the slice
+## 7. Testing strategy
 
-- One agent builds the whole slice from its specification, in the build order above, committing at
-  each step with the checks green. Each step after the first is proven with the verification skill.
-- Review the slice as a whole, against its specification: every acceptance check met and proven, the
-  diff reviewed for correctness and simplicity (a review run by a fresh agent, not anchored on the
-  builder's view), the evidence summarised in the pull request.
-- When the build teaches something that changes the specification, update the specification first,
+Which kinds of tests make this slice robust, chosen per module and per risk, each with a reason:
+unit, integration, end-to-end, property-based, fuzzing, metamorphic, mutation testing, formal
+verification, model checking, or others. Say what each one protects (an invariant, a boundary, a
+parser, a concurrency rule) and where it runs (locally, in CI, scheduled).
+
+## 8. Develop and review the slice
+
+- An agent develops the whole slice from its specification, verification tools before feature code,
+  then the thinnest use case end to end, then the rest; the exact order is for the slice
+  specification to decide.
+- The agent proves the slice with the verification skill and reviews it against its specification:
+  every acceptance criterion met and proven, the architecture guards green, the evidence in the pull
+  request.
+- When development teaches something that changes the specification, update the specification first,
   then the code.
 
-## 7. Codebase rules for agents (repository `AGENTS.md`)
+## 9. Codebase rules for agents (repository `AGENTS.md`)
 
 - Choose the language for agent-readiness: types that make illegal states unrepresentable, deep modules
   and clear boundaries, codemods on the syntax tree, dead-code tooling. Not for one future feature.
-- Strict from day one: strict types, type-aware lint banning escape hatches, a dead-code check.
-- Functional core, imperative shell: decision logic as plain functions (property-based tests where
-  invariants matter), input and output in the shell (integration and end-to-end tests).
+- Strict from day one: strict types, type-aware lint banning escape hatches, a dead-code check, one
+  command that runs every check.
 - For a library that is rare or recent in model weights: read current docs before using any API, in
   this order: docs shipped with the installed package, the official docs, a docs service (Context7 or
   similar) only if it serves the current version. Never from memory.
 - Observability from the first slice: one wide event per unit of work, traces, metrics; counts and
   identifiers, never content, enforced by a test with marker strings.
 
-## 8. When a decision changes
+## 10. When a decision changes
 
 Update every place that states it in the same session: the decision record, the shared documentation,
 and the slice specification. Search for the old wording before declaring it done. Drop planned work by
