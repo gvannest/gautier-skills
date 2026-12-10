@@ -1,6 +1,6 @@
 ---
 name: slice-and-verify
-description: Use when starting a project or a feature, or planning what to build next. Splits a project into features and the first feature into vertical slices, specifies only the first slice thoroughly (behaviour, use cases, acceptance criteria, technical design), then settles with the person, before any code, the code design and architecture (and how it is guarded), the verification strategy and the testing strategy, so an agent develops and reviews the whole slice. No tickets, no waterfall.
+description: Use when starting a project or a feature, or planning what to build next. Splits a project into features and the first feature into vertical slices, specifies only the first slice thoroughly (behaviour, use cases, acceptance criteria, technical design), then settles with the person, before any code, the verification strategy, the code design and architecture (and how it is guarded) and the testing strategy, so an agent develops and reviews the whole slice. No tickets, no waterfall.
 ---
 
 # Slice and verify
@@ -16,9 +16,9 @@ flowchart LR
     pb["1. Problem"] --> so["2. Solutions"]
     so --> dc["3. Features → slices"]
     dc --> sp["4. Slice specification"]
-    sp --> ar["5. Code design<br/>and architecture"]
-    ar --> ve["6. Verification<br/>strategy"]
-    ve --> te["7. Testing<br/>strategy"]
+    sp --> ve["5. Verification<br/>strategy"]
+    ve --> ar["6. Code design<br/>and architecture"]
+    ar --> te["7. Testing<br/>strategy"]
     te --> bu["8. Develop and<br/>review the slice"]
 ```
 
@@ -77,35 +77,21 @@ specification.
 Their outcome can be written in two ways, chosen per slice, alone or together:
 
 - **In natural language and diagrams**, in the slice specification.
-- **In code, in files the developing agent cannot change**: the code design and architecture as types,
-  interfaces, module boundaries and seams; the verification setup (harness, mocks, journeys); the
+- **In code, in files the developing agent cannot change**: the verification setup (harness, mocks,
+  journeys); the code design and architecture as types, interfaces, module boundaries and seams; the
   testing strategy as tests written up front. The agent implements against them. They are protected by
   the means available (for example permission rules of the agent's harness, code owners requiring the
   person's approval, a check that fails when they change), and changing them needs the person's approval.
 
 Code is a possibility, not an obligation.
 
-## 5. Code design and architecture
+**Scaffolding.** In each of the three discussions the agent can propose to scaffold what was agreed in
+the codebase, or the person can ask for it. The agent then works in a worktree, on a new branch that
+becomes the slice branch (created by the first scaffold, reused by the next ones and by the
+implementation), and creates or updates what prepares the implementation (folders, types, APIs,
+verification and test files), without implementing the behaviour.
 
-These points are a starting set, not a checklist: raise whatever else the slice needs.
-
-- **Architecture diagram of the slice:** the modules it creates or changes and how they integrate
-  with the existing application.
-- **Read the existing application first:** its modules, their boundaries, its conventions.
-- **Modules:** new module or change to an existing one; boundaries between the elements of the
-  slice; the seams (where behaviour can be swapped or tested); the deep modules (small interface,
-  much behaviour behind it).
-- **Dependencies:** between modules, and with external systems; new libraries or tools, each
-  justified, at a current version.
-- **Architecture style, per module, chosen for what it does.** The discussion is open: any style
-  can fit, including ones not named here. Examples only: a CRUD module straight to the database, a
-  functional core with an imperative shell, ports and adapters.
-- **Guarding the architecture:** how its correctness is checked deterministically, and how it is
-  kept from changing without notice and without a human accepting. Look for the best means
-  available for the stack; examples only: dependency and boundary rules checked in CI, architecture
-  tests, human approval required on changes to those rules.
-
-## 6. Verification strategy
+## 5. Verification strategy
 
 How the agent proves that the slice works as expected, by driving it as a user or a client would,
 through whatever the slice exposes (for example a browser, an HTTP API, a CLI, a job). As
@@ -129,6 +115,31 @@ deterministic as possible. What follows is the approach so far, open to better m
   files for a job or CLI.
 - Drive the real entry point, never internal functions or test-only endpoints. Never weaken a journey
   to make it pass.
+- **Scaffold it, on the agent's proposal or the person's request:** the verification skill, the
+  environment setup, the skeleton of the mocks and the journey files with what each must observe, on
+  the slice branch (see "Scaffolding" above).
+
+## 6. Code design and architecture
+
+These points are a starting set, not a checklist: raise whatever else the slice needs.
+
+- **Architecture diagram of the slice:** the modules it creates or changes and how they integrate
+  with the existing application.
+- **Read the existing application first:** its modules, their boundaries, its conventions.
+- **Modules:** new module or change to an existing one; boundaries between the elements of the
+  slice; the seams (where behaviour can be swapped or tested); the deep modules (small interface,
+  much behaviour behind it).
+- **Dependencies:** between modules, and with external systems; new libraries or tools, each
+  justified, at a current version.
+- **Architecture style, per module, chosen for what it does.** The discussion is open: any style
+  can fit, including ones not named here. Examples only: a CRUD module straight to the database, a
+  functional core with an imperative shell, ports and adapters.
+- **Guarding the architecture:** how its correctness is checked deterministically, and how it is
+  kept from changing without notice and without a human accepting. Look for the best means
+  available for the stack; examples only: dependency and boundary rules checked in CI, architecture
+  tests, human approval required on changes to those rules.
+- **Scaffold it, on the agent's proposal or the person's request:** folders, types, the public APIs
+  and interfaces of the modules, the guard rules, on the slice branch (see "Scaffolding" above).
 
 ## 7. Testing strategy
 
@@ -138,13 +149,16 @@ to the person, and propose the ones worth their cost. The field is open; example
 integration, end-to-end, property-based, fuzzing, metamorphic, mutation testing, formal
 verification, model checking.
 
+**Scaffold it, on the agent's proposal or the person's request:** the test harness and the tests named
+up front, failing or pending, on the slice branch (see "Scaffolding" above).
+
 ## 8. Develop and review the slice
 
 - An agent develops the whole slice from its specification, verification tools before feature code,
   then the thinnest use case end to end, then the rest; the exact order is for the slice
   specification to decide.
-- A fresh agent (section 6) proves the slice with the verification skill and reviews it against its specification:
-  every acceptance criterion met and proven, the architecture guards green, the evidence in the pull
+- A fresh agent (section 5) proves the slice with the verification skill and reviews it against its
+  specification: every acceptance criterion met and proven, the architecture guards green, the evidence in the pull
   request.
 - When development teaches something that changes the specification, update the specification first,
   then the code.
