@@ -27,6 +27,7 @@ Core profiles hold what a kind of work always needs. Extras are single packs to 
 | `design` | design | extra |
 | `impeccable` | impeccable | extra |
 | `pstack` | pstack | extra |
+| `modern-web` | modern-web | extra |
 | `mermaid` | mermaid | extra |
 | `postgres` | postgres (pg-aiguide router skill + docs MCP server) | extra |
 

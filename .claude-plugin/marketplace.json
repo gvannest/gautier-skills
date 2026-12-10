@@ -92,6 +92,11 @@
       "description": "Bundle: Lauren Tan's pstack workflow and engineering-principle skills and agents, from Cursor's marketplace."
     },
     {
+      "name": "modern-web",
+      "source": "./plugins/modern-web",
+      "description": "Bundle: Google Chrome's Modern Web Guidance skills (modern HTML/CSS/client-side JS best practices, Chrome extensions)."
+    },
+    {
       "name": "github",
       "source": "./plugins/github",
       "description": "Bundle: GitHub's official MCP server, from Anthropic's official marketplace. Needs GITHUB_PERSONAL_ACCESS_TOKEN."
@@ -125,6 +130,7 @@
     "skills-curated",
     "callstack-agent-skills",
     "impeccable",
-    "cursor-plugins"
+    "cursor-plugins",
+    "googlechrome"
   ]
 }

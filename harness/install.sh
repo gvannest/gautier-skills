@@ -96,6 +96,7 @@ install_pack() {
     nextjs)  skills https://github.com/vercel/next.js/tree/canary/skills '*' ;;
     impeccable) skills pbakaus/impeccable impeccable ;;
     pstack)  skills https://github.com/cursor/plugins/tree/main/pstack/skills '*' ;;
+    modern-web) skills GoogleChrome/modern-web-guidance modern-web-guidance chrome-extensions ;;
     postgres)
       skills timescale/pg-aiguide '*'
       mcp pg-aiguide "https://mcp.tigerdata.com/docs?disable_mcp_skills=1" ;;

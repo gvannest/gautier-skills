@@ -1,0 +1,14 @@
+{
+  "name": "modern-web",
+  "description": "Bundle: Google Chrome's Modern Web Guidance (modern HTML/CSS/JS best practices, Chrome extensions), from its own marketplace.",
+  "author": {
+    "name": "Gvanns"
+  },
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "modern-web-guidance",
+      "marketplace": "googlechrome"
+    }
+  ]
+}

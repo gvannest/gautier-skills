@@ -26,6 +26,7 @@ Third-party skills, always fetched from their authors (nothing is copied here):
 | `nextjs` | Official Next.js workflow skills from `vercel/next.js/skills`: cache components and partial prefetching (adoption + optimizer), bundle optimizer, dev loop | none |
 | `impeccable` | `impeccable@impeccable` (Paul Bakaus's frontend design skill) | `impeccable` → `pbakaus/impeccable` |
 | `pstack` | `pstack@cursor-plugins` (Lauren Tan's workflow + engineering-principle skills and agents) | `cursor-plugins` → `cursor/plugins` |
+| `modern-web` | `modern-web-guidance@googlechrome` (Google Chrome's Modern Web Guidance: modern HTML/CSS/client-side JS patterns fetched on demand through `npx modern-web-guidance`, plus a Chrome extensions skill) | `googlechrome` → `GoogleChrome/modern-web-guidance` |
 | `github` | `github@claude-plugins-official` (GitHub MCP server, needs `GITHUB_PERSONAL_ACCESS_TOKEN`) | none |
 | `context7` | Upstash Context7 MCP server (up-to-date library docs) at `https://mcp.context7.com/mcp`. Sends `CONTEXT7_API_KEY` when set (higher rate limits), anonymous otherwise. Declared here rather than depending on `context7@claude-plugins-official`, whose URL requires an OAuth sign-in | none |
 | `postgres` | Timescale's pg-aiguide `postgres` router skill (its topics load on demand: table design, migrations, schema exploration, hybrid and vector search, TimescaleDB, PostGIS) + docs search MCP server (`mcp.tigerdata.com`) | none |
