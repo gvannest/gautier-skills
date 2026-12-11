@@ -87,6 +87,7 @@ install_pack() {
     pocock)  skills mattpocock/skills '*' ;;
     railway) skills https://github.com/railwayapp/railway-skills/tree/main/plugins/railway '*' ;;
     security) skills trailofbits/skills-curated openai-security-best-practices openai-security-ownership-map ;;
+    security-audit) skills cloudflare/security-audit-skill security-audit ;;
     callstack) skills callstackincubator/agent-skills \
                  create-react-native-library react-native-best-practices react-native-tv-best-practices \
                  react-navigation upgrading-react-native assess-react-native-migration \
