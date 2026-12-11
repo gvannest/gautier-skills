@@ -16,7 +16,8 @@ Select one module / file and dig into it:
 - Low coupling and high cohesion
 - Deep modules and shallow API => module only exercised via its public api (even by test)
 - Functional core if domain complexity
-- The code respects the language patterns (idiomatic) and version (typescript, EffectTS) + good practice
+- The code respects the language patterns (idiomatic) and version (typescript, EffectTS) + good practices
+- Make the impossible states non-representable
 - Tests : public shallow api; no implementation. Review test strategy
 - Critical use case ? end-to-end test
 - Domain complexity ? Property-based tests + run mutation testing on the module only
