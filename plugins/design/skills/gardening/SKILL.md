@@ -1,0 +1,31 @@
+---
+name: gardening
+description: Use when the codebase is checked for bad patterns, for messiness, for documentation, comments and codebase clutter 
+---
+
+# Gardening
+
+## Note
+We will refine this skill as we use it
+
+## Think to check for
+- Domain-Driven design : bounded context, ubiquitous language, vertical slices, boundaries
+
+Select one module / file and dig into it:
+- Low coupling and high cohesion
+- Deep modules and shallow API => module only exercised via its public api (even by test)
+- Functional core if domain complexity
+- The code respects the language patterns (idiomatic) and version (typescript, EffectTS) + good practice
+- Tests : public shallow api; no implementation. Review test strategy
+- Critical use case ? end-to-end test
+- Domain complexity ? Property-based tests + run mutation testing on the module only
+- Correct decoupling from other modules at the same level of abstraction (top level bounded contexts or modules below) => use interfaces in between if needed => the idea: if it was a compiled language, it would recompile only the module in case of changes
+- security if it applies
+- separate command and queries, with commands returning nothing + queries have no side effect (except telemetry)
+- Observability setup for the module : wide events / canonical logs, metrics (business and technical), traces
+- KISS ? YAGNI ?
+- Cyclomatic complexity, files and functions sizes 
+
+For all of these points :
+- go with one or several agentic review (claude, codex, neon...)
+- encode the maximum into the code (pattern) or static check (dependency-cruiser, linter...)
