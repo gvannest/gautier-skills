@@ -33,16 +33,15 @@ Third-party skills, always fetched from their authors (nothing is copied here):
 
 ### Diagrams-first rule
 
-The `mermaid` pack also carries two hooks ([`plugins/mermaid/hooks/`](plugins/mermaid/hooks/)) that tell the agent to explain with diagrams first and use text only to support them. Short facts, code changes and yes/no answers are the exceptions. The agent draws with the Excalidraw MCP App (`read_me`, then `create_view`), and falls back to a Mermaid block plus the `mermaid-diagrams` skill only when that tool is absent, as in cloud sessions or evals without the connector. The rule also makes the agent pick the diagram shape from the question (sequence for interactions, state for lifecycles, Gantt for schedules, ER for data models, and so on) instead of drawing a flowchart by default.
+The `mermaid` pack also carries a `SessionStart` hook ([`plugins/mermaid/hooks/`](plugins/mermaid/hooks/)) that tell the agent to explain with diagrams first and use text only to support them. Short facts, code changes and yes/no answers are the exceptions. The agent draws SVG diagrams with the visualize tools (`read_me`, then `show_widget`), and falls back to a Mermaid block plus the `mermaid-diagrams` skill only when that tool is absent, as in cloud sessions, the bare CLI or evals. The rule also makes the agent pick the diagram shape from the question (sequence for interactions, state for lifecycles, Gantt for schedules, ER for data models, and so on) instead of drawing a flowchart by default.
 
 | Hook | When | What it injects |
 |---|---|---|
 | `SessionStart` | startup, resume, `/clear`, after compaction | the full rule |
-| `UserPromptSubmit` | every message you send | a one-line reminder, so the rule stays near the end of the context |
 
-The pack is enabled at user scope on the laptop, so the rule applies in every local repo. Every core cloud profile includes `mermaid`. Excalidraw diagrams render inline only where MCP Apps do (the desktop app and claude.ai), and the Mermaid fallback shows up as raw source in a plain terminal, so the rule suits those clients better than the bare CLI.
+The pack is enabled at user scope on the laptop, so the rule applies in every local repo. Every core cloud profile includes `mermaid`. SVG diagrams render inline only where the visualize tools exist (the desktop app and claude.ai), and the Mermaid fallback shows up as raw source in a plain terminal, so the rule suits those clients better than the bare CLI.
 
-An eval suite in [`plugins/mermaid/evals/`](plugins/mermaid/evals/) checks both sides of the rule through the Mermaid fallback (the evals run without the Excalidraw tool): an explanation gets a Mermaid block, while a short fact, a yes/no answer, a commit message and a code edit don't. Two more cases check the type choice: an OAuth login gets a `sequenceDiagram`, a migration plan a `gantt`. Rerun it after changing the rule:
+An eval suite in [`plugins/mermaid/evals/`](plugins/mermaid/evals/) checks both sides of the rule through the Mermaid fallback (the evals run without the visualize tools): an explanation gets a Mermaid block, while a short fact, a yes/no answer, a commit message and a code edit don't. Two more cases check the type choice: an OAuth login gets a `sequenceDiagram`, a migration plan a `gantt`. Rerun it after changing the rule:
 
 ```bash
 claude plugin eval plugins/mermaid -j 8

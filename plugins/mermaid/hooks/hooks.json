@@ -1,5 +1,5 @@
 {
-  "description": "Diagrams-first explanation rule (Excalidraw MCP App, Mermaid fallback): full rule at session start and after compaction only.",
+  "description": "Diagrams-first explanation rule (SVG via the visualize show_widget tool, Mermaid fallback): full rule at session start and after compaction only.",
   "hooks": {
     "SessionStart": [
       {
