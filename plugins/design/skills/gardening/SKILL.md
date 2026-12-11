@@ -11,6 +11,8 @@ We will refine this skill as we use it
 ## Think to check for
 - Domain-Driven design : bounded context, ubiquitous language, vertical slices, boundaries
 - run poteto/pstack : check for comments and delete them, check for code patterns, check for documentation : AGENTS.md, README.md, ADRs, other docs that we could remove / delete 
+- Dead code
+- Dockerfiles : lightweight, secu, multi-staged
 
 Select one module / file and dig into it:
 - Low coupling and high cohesion
@@ -18,17 +20,19 @@ Select one module / file and dig into it:
 - Functional core if domain complexity
 - Composability ? Plugin architecture ?
 - Review the failure modes & error management
-- The code respects the language patterns (idiomatic) and version (typescript, EffectTS) + good practices
+- The code respects the language / lib / framework patterns (idiomatic) and version (typescript, EffectTS) + good practices
 - Make the impossible states non-representable
 - Tests : public shallow api; no implementation. Review test strategy
 - Critical use case ? end-to-end test
 - Domain complexity ? Property-based tests + run mutation testing on the module only
 - Correct decoupling from other modules at the same level of abstraction (top level bounded contexts or modules below) => use interfaces in between if needed => the idea: if it was a compiled language, it would recompile only the module in case of changes
 - security if it applies: run Cloudflare's `security-audit` skill on the module (`~/workspace/engineering-skills/cloudflare-security/security-audit/SKILL.md`), after the static checks pass; its findings are leads to reproduce
+- performance + reliability + availability + consistency + correctness (approach by risks)
 - separate command and queries, with commands returning nothing + queries have no side effect (except telemetry)
 - Observability setup for the module : wide events / canonical logs, metrics (business and technical), traces
 - KISS ? YAGNI ?
 - Cyclomatic complexity, files and functions sizes, nesting depth: enforced as lint limits (TypeScript: `@cloudflare/oxlint-config` plus `complexity`, `max-depth`, `max-lines`, `max-lines-per-function`)
+- Check data store, tables, columns, coupling at the database level
 
 For all of these points :
 - go with one or several agentic review (claude, codex, neon...)

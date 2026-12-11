@@ -19,6 +19,7 @@ Third-party skills, always fetched from their authors (nothing is copied here):
 | `pocock` | `mattpocock-skills@claude-plugins-official` | none |
 | `railway` | `railway@claude-plugins-official` | none |
 | `security` | `openai-security-best-practices`, `openai-security-ownership-map` from Trail of Bits | `skills-curated` → `trailofbits/skills-curated` |
+| `security-audit` | Cloudflare's `security-audit` skill from `cloudflare/security-audit-skill/skills`: diff review per pull request, incremental and full source-first audits, threat model drafts. Needs Node 18+ and git; a full audit starts many agents and costs about $15-50 per service | none |
 | `callstack` | Callstack's building, migrating and testing React Native plugins | `callstack-agent-skills` → `callstackincubator/agent-skills` |
 | `playwright` | `playwright@claude-plugins-official` (Microsoft's Playwright MCP server) | none |
 | `vercel` | Vercel's web skills: react-best-practices (React/Next.js performance), composition-patterns, web-design-guidelines | none |

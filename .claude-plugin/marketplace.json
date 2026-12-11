@@ -36,6 +36,18 @@
       "description": "Bundle: OpenAI's security-best-practices and security-ownership-map skills, as converted by Trail of Bits."
     },
     {
+      "name": "security-audit",
+      "description": "Cloudflare's security-audit skill: diff review per pull request, incremental and full source-first security audits, threat model drafts, fetched from cloudflare/security-audit-skill.",
+      "source": {
+        "source": "git-subdir",
+        "url": "cloudflare/security-audit-skill",
+        "path": "skills"
+      },
+      "skills": [
+        "./security-audit"
+      ]
+    },
+    {
       "name": "callstack",
       "source": "./plugins/callstack",
       "description": "Bundle: Callstack's React Native skills (building, migrating, testing)."
