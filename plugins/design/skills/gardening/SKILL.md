@@ -10,6 +10,7 @@ We will refine this skill as we use it
 
 ## Think to check for
 - Domain-Driven design : bounded context, ubiquitous language, vertical slices, boundaries
+- run poteto/pstack : check for comments and delete them, check for code patterns, check for documentation : AGENTS.md, README.md, ADRs, other docs that we could remove / delete 
 
 Select one module / file and dig into it:
 - Low coupling and high cohesion
