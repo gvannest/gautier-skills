@@ -23,11 +23,11 @@ Select one module / file and dig into it:
 - Critical use case ? end-to-end test
 - Domain complexity ? Property-based tests + run mutation testing on the module only
 - Correct decoupling from other modules at the same level of abstraction (top level bounded contexts or modules below) => use interfaces in between if needed => the idea: if it was a compiled language, it would recompile only the module in case of changes
-- security if it applies
+- security if it applies: run Cloudflare's `security-audit` skill on the module (`~/workspace/engineering-skills/cloudflare-security/security-audit/SKILL.md`), after the static checks pass; its findings are leads to reproduce
 - separate command and queries, with commands returning nothing + queries have no side effect (except telemetry)
 - Observability setup for the module : wide events / canonical logs, metrics (business and technical), traces
 - KISS ? YAGNI ?
-- Cyclomatic complexity, files and functions sizes 
+- Cyclomatic complexity, files and functions sizes, nesting depth: enforced as lint limits (TypeScript: `@cloudflare/oxlint-config` plus `complexity`, `max-depth`, `max-lines`, `max-lines-per-function`)
 
 For all of these points :
 - go with one or several agentic review (claude, codex, neon...)
