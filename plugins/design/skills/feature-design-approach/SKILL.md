@@ -1,9 +1,9 @@
 ---
-name: slice-and-verify
+name: feature-design-approach
 description: Use when starting a project or a feature, or planning what to build next. Splits a project into features and the first feature into vertical slices, specifies only the first slice thoroughly (behaviour, use cases, acceptance criteria, technical design), then settles with the person, before any code, the verification strategy, the code design and architecture (and how it is guarded), the data design and storage, the testing strategy and the observability, so an agent develops and reviews the whole slice. No tickets, no waterfall.
 ---
 
-# Slice and verify
+# Feature design approach
 
 Plan enough to start, never more. The unit of work for an agent is a **vertical slice**, not a ticket:
 tickets suited human coding; an agent develops and reviews a whole slice from one thorough

@@ -81,7 +81,7 @@ mcp() {
 # .claude-plugin/marketplace.json and the bundles in plugins/*/plugin.json.
 install_pack() {
   case "$1" in
-    design)  skills "$OWN" engineering-design gautier-implement-feature slice-and-verify ;;
+    design)  skills "$OWN" engineering-design feature-design-approach gardening gautier-implement-feature ;;
     react)   skills "$OWN" react-best-practices ;;
     mermaid) skills "$OWN" mermaid-diagrams; RULE=1 ;;
     pocock)  skills mattpocock/skills '*' ;;
