@@ -26,6 +26,7 @@ Core profiles hold what a kind of work always needs. Extras are single packs to 
 | `pocock` | pocock | extra |
 | `design` | design | extra |
 | `impeccable` | impeccable | extra |
+| `ibelick` | ibelick | extra |
 | `pstack` | pstack | extra |
 | `modern-web` | modern-web | extra |
 | `mermaid` | mermaid | extra |
