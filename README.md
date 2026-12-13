@@ -26,6 +26,7 @@ Third-party skills, always fetched from their authors (nothing is copied here):
 | `vercel-react-native` | Vercel's react-native-skills, composition-patterns | none |
 | `nextjs` | Official Next.js workflow skills from `vercel/next.js/skills`: cache components and partial prefetching (adoption + optimizer), bundle optimizer, dev loop | none |
 | `impeccable` | `impeccable@impeccable` (Paul Bakaus's frontend design skill) | `impeccable` → `pbakaus/impeccable` |
+| `ibelick` | `skills@ibelick` (Julien Thibeaut's UI and product-media skills: extract-taste, refine-taste, create-canvas, component-canvas, create-design-md, improve-ui, baseline-ui, fixing-accessibility, fixing-metadata, fixing-motion-performance, device-frames, filming-software, photographing-software, session-reels, ui-skills-root) | `ibelick` → `ibelick/skills` |
 | `pstack` | `pstack@cursor-plugins` (Lauren Tan's workflow + engineering-principle skills and agents) | `cursor-plugins` → `cursor/plugins` |
 | `modern-web` | `modern-web-guidance@googlechrome` (Google Chrome's Modern Web Guidance: modern HTML/CSS/client-side JS patterns fetched on demand through `npx modern-web-guidance`, plus a Chrome extensions skill) | `googlechrome` → `GoogleChrome/modern-web-guidance` |
 | `github` | `github@claude-plugins-official` (GitHub MCP server, needs `GITHUB_PERSONAL_ACCESS_TOKEN`) | none |

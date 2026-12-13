@@ -99,6 +99,11 @@
       "description": "Bundle: Paul Bakaus's Impeccable frontend design skill."
     },
     {
+      "name": "ibelick",
+      "source": "./plugins/ibelick",
+      "description": "Bundle: Julien Thibeaut's (ibelick) UI and product-media skills (taste extraction, canvases, UI audits, accessibility, metadata, motion, device frames, product films and photos)."
+    },
+    {
       "name": "pstack",
       "source": "./plugins/pstack",
       "description": "Bundle: Lauren Tan's pstack workflow and engineering-principle skills and agents, from Cursor's marketplace."
@@ -143,6 +148,7 @@
     "callstack-agent-skills",
     "impeccable",
     "cursor-plugins",
-    "googlechrome"
+    "googlechrome",
+    "ibelick"
   ]
 }

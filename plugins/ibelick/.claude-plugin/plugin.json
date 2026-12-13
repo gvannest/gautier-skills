@@ -1,0 +1,14 @@
+{
+  "name": "ibelick",
+  "description": "Bundle: Julien Thibeaut's (ibelick) UI and product-media skills: taste extraction, canvases, DESIGN.md, UI audits, accessibility, metadata, motion performance, device frames, product films and photos.",
+  "author": {
+    "name": "Gvanns"
+  },
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "skills",
+      "marketplace": "ibelick"
+    }
+  ]
+}

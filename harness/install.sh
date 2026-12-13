@@ -96,6 +96,7 @@ install_pack() {
     vercel-react-native) skills vercel-labs/agent-skills vercel-react-native-skills vercel-composition-patterns ;;
     nextjs)  skills https://github.com/vercel/next.js/tree/canary/skills '*' ;;
     impeccable) skills pbakaus/impeccable impeccable ;;
+    ibelick) skills ibelick/skills '*' ;;
     pstack)  skills https://github.com/cursor/plugins/tree/main/pstack/skills '*' ;;
     modern-web) skills GoogleChrome/modern-web-guidance modern-web-guidance chrome-extensions ;;
     postgres)
