@@ -8,7 +8,7 @@ Own skills:
 
 | Pack | Skills |
 |---|---|
-| `design` | engineering-design, feature-design-approach, gardening, gautier-implement-feature |
+| `design` | engineering-design, feature-design-approach, gardening, gautier-implement-feature, agent-text-audit |
 | `react` | react-best-practices |
 | `mermaid` | mermaid-diagrams, plus a diagrams-first rule (see below) |
 

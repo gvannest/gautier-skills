@@ -1,6 +1,6 @@
 {
   "name": "design",
-  "description": "Technical design: slicing a project into features and vertical slices, each slice specified thoroughly for one agent, with verification first, engineering design, feature implementation, codebase gardening.",
+  "description": "Technical design: slicing a project into features and vertical slices, each slice specified thoroughly for one agent, with verification first, engineering design, feature implementation, codebase gardening, auditing agent-facing prose.",
   "author": {
     "name": "Gvanns"
   },
