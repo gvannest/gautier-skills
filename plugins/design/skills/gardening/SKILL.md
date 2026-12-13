@@ -39,7 +39,7 @@ We will refine this skill as we use it
 - security if it applies: run Cloudflare's `security-audit` skill on the module (`~/workspace/engineering-skills/cloudflare-security/security-audit/SKILL.md`), after the static checks pass; its findings are leads to reproduce
 - performance + reliability + availability + consistency + correctness (approach by risks)
 - separate command and queries, with commands returning nothing + queries have no side effect (except telemetry)
-- Observability setup for the module : wide events / canonical logs, metrics (business and technical), traces. Is the feature used ? Be able to follow feature bugs (stats). "Gray failures" => where the app works but user have a bad experience
+- Observability setup for the module : wide events / canonical logs, metrics (business and technical), traces. Is the feature used ? Be able to follow feature bugs (stats). "Gray failures" => where the app works but user have a bad experience. Prod monitoring of invariants
 - KISS ? YAGNI ?
 - Cyclomatic complexity, files and functions sizes, nesting depth: enforced as lint limits (TypeScript: `@cloudflare/oxlint-config` plus `complexity`, `max-depth`, `max-lines`, `max-lines-per-function`)
 - Check data store, tables, columns, coupling at the database level
