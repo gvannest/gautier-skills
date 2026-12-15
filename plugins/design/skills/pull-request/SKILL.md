@@ -1,7 +1,6 @@
 ---
 name: pull-request
 description: Use to fill the pull request description when creating a pr
-model-invocation: false
 ---
 
 # Pull request
