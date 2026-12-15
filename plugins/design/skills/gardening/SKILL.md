@@ -11,15 +11,26 @@ We will refine this skill as we use it
 ## Things to check for
 
 ### All codebases
+- All the code uses the framework / library latest version and best pratices (idiomatic code) -> give doc. + static check and enforce in code
 - Domain-Driven design : bounded context, ubiquitous language, vertical slices, boundaries
 - Have a Merkle tree so that with highly decoupled and highly cohesive modules : you can test only impacted features.
 - Forbidden to import from sibling folders or from parent folder. Check recursively (except from infrastructure / utils but should be highly controlled)
 - run poteto/pstack : check for comments and delete them (/pstack:no-comments), check for code patterns, check for documentation : AGENTS.md, README.md, ADRs, other docs that we could remove / delete. Enforce in static checks
+- Remove all comments. enforce in linter
+- AGENTS.md max 30 lines
+- Make sure the codebase remains streamlined, concise, only absoultely required and relevant information in the agent's instructions. Contain entropy inherent to ai agents work
 - Lint error messages should give clear message to agents on how to fix ("Grok Bot now has lint rules that give helpful error messages telling the agent to fix the root cause, the real problem, rather than just patch around it.")
 - Dead code (Have a checker for that)
 - Dockerfiles : lightweight, secu, multi-staged
 - Use Google Modern Web guidance skill
 - Feature flags
+- supprimer supprimer supprimer la docs, AGENTS.md, comments, etc => simplifier simplifier simplifier
+- Simplifier la codebase
+- Test setup : one testContainer per external system,up for the whole tests; down at the end. Super fast
+- Cloudflare security audit skill
+- Feature flags ?
+- No secrets or PII can leak in logs, or clear in the database, or any other outputs ?
+- Use BigDecimal wherever there are calculations
 
 ### Select one module / file and dig into it:
 - Low coupling and high cohesion (What changes together must be together)
@@ -44,6 +55,7 @@ We will refine this skill as we use it
 - Cyclomatic complexity, files and functions sizes, nesting depth: enforced as lint limits (TypeScript: `@cloudflare/oxlint-config` plus `complexity`, `max-depth`, `max-lines`, `max-lines-per-function`)
 - Check data store, tables, columns, coupling at the database level
 - Critical data and secrets (PII, APi keys...) => no leak in logs or everywhere ? How do you make sure ? How do you deal with them ?
+- Remove useless, flaky, no added-value tests. Make ci run faster. Optimize ci
 
 For all of these points :
 - go with one or several agentic review (claude, codex, neon...)
