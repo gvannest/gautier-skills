@@ -21,8 +21,9 @@
 #   rule    -> a marked block in AGENTS.md (project) or each agent's global
 #              instructions file (-g); stands in for the Claude Code hook
 # The two npx tools don't know Delta and Freehand, so the script gives them the
-# rule itself and, with -g, copies own skills into Freehand's skills folder. In a
-# project, both read the skills other agents install in .agents/skills.
+# rule itself and, with -g, copies own skills into the personal skills folder each
+# one reads (~/.agents/skills, ~/.freehand/skills). In a project, both read the
+# skills other agents install in .agents/skills.
 #
 # Environment:
 #   GAUTIER_SKILLS_SOURCE  where own packs come from (default gvannest/gautier-skills;
@@ -72,9 +73,9 @@ agent_flags() {
   done
 }
 
-# Copy own skills from this checkout into Freehand's personal skills folder.
-freehand_skills() {
-  local dest="${FREEHAND_HOME:-$HOME/.freehand}/skills" name dir
+# copy_skills <folder> <skill>...   copy own skills from this checkout
+copy_skills() {
+  local dest="$1" name dir; shift
   for name in "$@"; do
     for dir in "$ROOT"/plugins/*/skills/"$name"; do
       [ -f "$dir/SKILL.md" ] || continue
@@ -90,7 +91,8 @@ freehand_skills() {
 skills() {
   local src="$1"; shift
   if [ -n "$GLOBAL" ] && [ "$src" = "$OWN" ]; then
-    case " $AGENTS " in *" freehand "*) freehand_skills "$@" ;; esac
+    case " $AGENTS " in *" delta "*) copy_skills "$HOME/.agents/skills" "$@" ;; esac
+    case " $AGENTS " in *" freehand "*) copy_skills "${FREEHAND_HOME:-$HOME/.freehand}/skills" "$@" ;; esac
   fi
   local flags=(); while IFS= read -r f; do flags+=("$f"); done < <(agent_flags)
   [ ${#flags[@]} -gt 0 ] || { echo "  skills from $src: npx skills skipped, it doesn't know $AGENTS"; return 0; }
