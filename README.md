@@ -132,7 +132,7 @@ Each part of a pack goes where those harnesses read it:
 | MCP servers (`context7`, `postgres`, `playwright`) | [`npx add-mcp`](https://github.com/neon-solutions/add-mcp) | `.codex/config.toml`, `opencode.jsonc`, `.pi/mcp.json`, `.cursor/mcp.json`, `.gemini/settings.json` |
 | Answer-style and diagrams-first rules (`mermaid`) | the script itself | a marked block in `AGENTS.md` and `GEMINI.md`, replaced on rerun |
 
-Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`, the rule in each agent's global instructions file; Cursor has none, so paste it into its settings). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. Delta and Freehand get only the rule from the script: with `-g`, it goes to `~/.config/delta/AGENTS.md` and `~/.freehand/AGENTS.md`. After changing the rule, rerun `harness/install.sh -g -a "delta freehand" mermaid`. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
+Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`, the rule in each agent's global instructions file; Cursor has none, so paste it into its settings). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. With `-g`, Delta gets only the rule (`~/.config/delta/AGENTS.md`), while Freehand gets the rule (`~/.freehand/AGENTS.md`) and own skills (`~/.freehand/skills/`). `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
 
 Bundles are resolved to their upstream repos inside the script, so keep its `install_pack` table in step with `marketplace.json` when you add a pack. Update installed skills with `npx skills update`.
 
@@ -143,6 +143,17 @@ What doesn't carry over from Claude Code:
 - **pstack agents**: only pstack's skills install.
 
 Codex can also read the marketplace directly (`codex plugin marketplace add gvannest/gautier-skills`), but it ignores plugin `dependencies`, so bundle packs install empty that way. The installer covers them.
+
+### Changing the answer-style and diagrams-first rules
+
+[`plugins/mermaid/hooks/diagrams-first.sh`](plugins/mermaid/hooks/diagrams-first.sh) is the only file to edit. Then:
+
+1. Commit and push.
+2. Delta and Freehand: from this repository, run `harness/install.sh -g -a "delta freehand" mermaid`.
+3. Claude Code: run `claude plugin marketplace update gautier-skills`, then `claude plugin update mermaid@gautier-skills`.
+4. Codex: run `codex plugin marketplace upgrade gautier-skills`. Codex skips the hook until you trust it with `/hooks`, and asks again if the hook definition changes.
+
+Start new sessions to pick up the change.
 
 ## License
 

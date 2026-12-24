@@ -20,8 +20,9 @@
 #   MCP     -> npx add-mcp         (neon-solutions/add-mcp; each agent's MCP config)
 #   rule    -> a marked block in AGENTS.md (project) or each agent's global
 #              instructions file (-g); stands in for the Claude Code hook
-# Delta and Freehand get the rule only: the two npx tools don't know them. In a
-# project, both still read the skills other agents install in .agents/skills.
+# The two npx tools don't know Delta and Freehand, so the script gives them the
+# rule itself and, with -g, copies own skills into Freehand's skills folder. In a
+# project, both read the skills other agents install in .agents/skills.
 #
 # Environment:
 #   GAUTIER_SKILLS_SOURCE  where own packs come from (default gvannest/gautier-skills;
@@ -71,11 +72,28 @@ agent_flags() {
   done
 }
 
+# Copy own skills from this checkout into Freehand's personal skills folder.
+freehand_skills() {
+  local dest="${FREEHAND_HOME:-$HOME/.freehand}/skills" name dir
+  for name in "$@"; do
+    for dir in "$ROOT"/plugins/*/skills/"$name"; do
+      [ -f "$dir/SKILL.md" ] || continue
+      echo "+ skill $name -> $dest/$name"
+      [ -n "$DRY" ] && continue
+      mkdir -p "$dest" && rm -rf "${dest:?}/$name" && cp -R "$dir" "$dest/$name" ||
+        FAILED="$FAILED|copy skill $name to $dest"
+    done
+  done
+}
+
 # skills <source> <skill>...   ('*' = every skill the source holds)
 skills() {
   local src="$1"; shift
+  if [ -n "$GLOBAL" ] && [ "$src" = "$OWN" ]; then
+    case " $AGENTS " in *" freehand "*) freehand_skills "$@" ;; esac
+  fi
   local flags=(); while IFS= read -r f; do flags+=("$f"); done < <(agent_flags)
-  [ ${#flags[@]} -gt 0 ] || { echo "  skills from $src: skipped for $AGENTS"; return 0; }
+  [ ${#flags[@]} -gt 0 ] || { echo "  skills from $src: npx skills skipped, it doesn't know $AGENTS"; return 0; }
   run npx -y "$SKILLS_CLI" add "$src" --skill "$@" "${flags[@]}" $GLOBAL -y
 }
 
