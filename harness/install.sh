@@ -18,12 +18,10 @@
 #   skills  -> npx skills add      (vercel-labs/skills; .agents/skills or each
 #                                   agent's own skills folder)
 #   MCP     -> npx add-mcp         (neon-solutions/add-mcp; each agent's MCP config)
-#   rule    -> a marked block in AGENTS.md (project) or each agent's global
-#              instructions file (-g); stands in for the Claude Code hook
-# The two npx tools don't know Delta and Freehand, so the script gives them the
-# rule itself and, with -g, copies own skills into the personal skills folder each
-# one reads (~/.agents/skills, ~/.freehand/skills). In a project, both read the
-# skills other agents install in .agents/skills.
+# The two npx tools don't know Delta and Freehand, so with -g the script itself
+# copies own skills into the personal skills folder each one reads
+# (~/.agents/skills, ~/.freehand/skills). In a project, both read the skills
+# other agents install in .agents/skills.
 #
 # Environment:
 #   GAUTIER_SKILLS_SOURCE  where own packs come from (default gvannest/gautier-skills;
@@ -113,7 +111,7 @@ install_pack() {
   case "$1" in
     design)  skills "$OWN" engineering-design feature-design-approach gardening gautier-implement-feature agent-text-audit pull-request ;;
     react)   skills "$OWN" react-best-practices ;;
-    mermaid) skills "$OWN" mermaid-diagrams; RULE=1 ;;
+    mermaid) skills "$OWN" mermaid-diagrams ;;
     pocock)  skills mattpocock/skills '*' ;;
     railway) skills https://github.com/railwayapp/railway-skills/tree/main/plugins/railway '*' ;;
     security) skills trailofbits/skills-curated openai-security-best-practices openai-security-ownership-map ;;
@@ -155,46 +153,7 @@ done
 PACKS="$(echo $PACKS | tr ' ' '\n' | awk 'NF && !seen[$0]++' | tr '\n' ' ')"
 echo "== packs: $PACKS| agents: $AGENTS | scope: $([ -n "$GLOBAL" ] && echo global || echo project)"
 
-RULE=""
 for p in $PACKS; do install_pack "$p"; done
-
-# The answer-style and diagrams-first rules, from the same text the Claude Code hook prints,
-# with the plugin-namespaced skill name made plain.
-write_rule() {
-  local file="$1" begin="<!-- gautier-skills:diagrams-first -->" end="<!-- /gautier-skills:diagrams-first -->"
-  echo "+ diagrams-first rule -> $file"
-  [ -n "$DRY" ] && return 0
-  mkdir -p "$(dirname "$file")"
-  local body; body="$(bash "$ROOT/plugins/mermaid/hooks/diagrams-first.sh" session | sed 's/mermaid:mermaid-diagrams/mermaid-diagrams/g')"
-  # Keep the file minus any earlier copy of the block (and the blank lines
-  # trailing it), then append the fresh block.
-  local kept=""
-  if [ -f "$file" ]; then
-    kept="$(awk -v b="$begin" -v e="$end" '$0==b{skip=1} !skip{print} $0==e{skip=0}' "$file")"
-  fi
-  { [ -n "$kept" ] && printf '%s\n\n' "$kept"; echo "$begin"; echo "$body"; echo "$end"; } > "$file.new"
-  mv "$file.new" "$file"
-}
-
-if [ -n "$RULE" ]; then
-  if [ -z "$GLOBAL" ]; then
-    # Codex, OpenCode, Pi, Cursor, Delta and Freehand read AGENTS.md; Gemini CLI reads GEMINI.md.
-    write_rule "$PWD/AGENTS.md"
-    case " $AGENTS " in *" gemini-cli "*) write_rule "$PWD/GEMINI.md" ;; esac
-  else
-    for a in $AGENTS; do
-      case "$a" in
-        codex) write_rule "${CODEX_HOME:-$HOME/.codex}/AGENTS.md" ;;
-        opencode) write_rule "$HOME/.config/opencode/AGENTS.md" ;;
-        pi) write_rule "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/AGENTS.md" ;;
-        gemini-cli) write_rule "$HOME/.gemini/GEMINI.md" ;;
-        delta) write_rule "$HOME/.config/delta/AGENTS.md" ;;
-        freehand) write_rule "${FREEHAND_HOME:-$HOME/.freehand}/AGENTS.md" ;;
-        cursor) echo "  cursor has no global rules file: paste the rule into Cursor Settings > Rules" ;;
-      esac
-    done
-  fi
-fi
 
 if [ -n "$FAILED" ]; then
   echo "== done with failures:"; echo "$FAILED" | tr '|' '\n' | sed '/^$/d;s/^/  /'

@@ -10,7 +10,7 @@ Own skills:
 |---|---|
 | `design` | engineering-design, feature-design-approach, gardening, gautier-implement-feature, agent-text-audit, pull-request |
 | `react` | react-best-practices |
-| `mermaid` | mermaid-diagrams, plus a diagrams-first rule (see below) |
+| `mermaid` | mermaid-diagrams |
 
 Third-party skills, always fetched from their authors (nothing is copied here):
 
@@ -32,24 +32,6 @@ Third-party skills, always fetched from their authors (nothing is copied here):
 | `github` | `github@claude-plugins-official` (GitHub MCP server, needs `GITHUB_PERSONAL_ACCESS_TOKEN`) | none |
 | `context7` | Upstash Context7 MCP server (up-to-date library docs) at `https://mcp.context7.com/mcp`. Sends `CONTEXT7_API_KEY` when set (higher rate limits), anonymous otherwise. Declared here rather than depending on `context7@claude-plugins-official`, whose URL requires an OAuth sign-in | none |
 | `postgres` | Timescale's pg-aiguide `postgres` router skill (its topics load on demand: table design, migrations, schema exploration, hybrid and vector search, TimescaleDB, PostGIS) + docs search MCP server (`mcp.tigerdata.com`) | none |
-
-### Diagrams-first rule
-
-The `mermaid` pack also carries a `SessionStart` hook ([`plugins/mermaid/hooks/`](plugins/mermaid/hooks/)) that tells the agent to answer concisely in clear, correct sentences, and to explain with diagrams first, using text only to support them. Short facts, code changes and yes/no answers are the exceptions. The agent draws SVG diagrams with the visualize tools (`read_me`, then `show_widget`), and falls back to a Mermaid block plus the `mermaid-diagrams` skill only when that tool is absent, as in cloud sessions, the bare CLI or evals. The rule also makes the agent pick the diagram shape from the question (sequence for interactions, state for lifecycles, Gantt for schedules, ER for data models, and so on) instead of drawing a flowchart by default.
-
-| Hook | When | What it injects |
-|---|---|---|
-| `SessionStart` | startup, resume, `/clear`, after compaction | the full rule |
-
-The pack is enabled at user scope on the laptop, so the rule applies in every local repo. Every core cloud profile includes `mermaid`. SVG diagrams render inline only where the visualize tools exist (the desktop app and claude.ai), and the Mermaid fallback shows up as raw source in a plain terminal, so the rule suits those clients better than the bare CLI.
-
-An eval suite in [`plugins/mermaid/evals/`](plugins/mermaid/evals/) checks both sides of the rule through the Mermaid fallback (the evals run without the visualize tools): an explanation gets a Mermaid block, while a short fact, a yes/no answer, a commit message and a code edit don't. Two more cases check the type choice: an OAuth login gets a `sequenceDiagram`, a migration plan a `gantt`. Rerun it after changing the rule:
-
-```bash
-claude plugin eval plugins/mermaid -j 8
-```
-
-Each case runs with and without the pack. Expect every case at 1.00 with the pack, and `explanation` at 0.00 without it: that gap is the hooks at work.
 
 ## Adding a pack
 
@@ -130,30 +112,17 @@ Each part of a pack goes where those harnesses read it:
 |---|---|---|
 | Skills, own and upstream | [`npx skills`](https://github.com/vercel-labs/skills) | `.agents/skills/` (all of them read it), plus `skills-lock.json` |
 | MCP servers (`context7`, `postgres`, `playwright`) | [`npx add-mcp`](https://github.com/neon-solutions/add-mcp) | `.codex/config.toml`, `opencode.jsonc`, `.pi/mcp.json`, `.cursor/mcp.json`, `.gemini/settings.json` |
-| Answer-style and diagrams-first rules (`mermaid`) | the script itself | a marked block in `AGENTS.md` and `GEMINI.md`, replaced on rerun |
 
-Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`, the rule in each agent's global instructions file; Cursor has none, so paste it into its settings). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. With `-g`, Delta gets the rule (`~/.config/delta/AGENTS.md`) and own skills (`~/.agents/skills/`), and Freehand gets the rule (`~/.freehand/AGENTS.md`) and own skills (`~/.freehand/skills/`). Codex also reads `~/.agents/skills/`, and so does Claude Code where `~/.claude/skills` links to it, so a skill they already have from a plugin is listed twice there. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
+Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. Delta and Freehand get own skills only, and only with `-g` (`~/.agents/skills/` and `~/.freehand/skills/`). Codex also reads `~/.agents/skills/`, and so does Claude Code where `~/.claude/skills` links to it, so a skill they already have from a plugin is listed twice there. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
 
 Bundles are resolved to their upstream repos inside the script, so keep its `install_pack` table in step with `marketplace.json` when you add a pack. Update installed skills with `npx skills update`.
 
 What doesn't carry over from Claude Code:
 
-- **Hooks**: the other harnesses have no shared hook format, so the diagrams-first rule lives in `AGENTS.md` instead. It's read once at session start, with no reminder on every message.
 - **Secrets in MCP configs**: `add-mcp` can't point these agents at an env var, so `context7` installs anonymous (lower rate limits), and `github` is skipped. Add GitHub's server with each agent's own token setting.
 - **pstack agents**: only pstack's skills install.
 
 Codex can also read the marketplace directly (`codex plugin marketplace add gvannest/gautier-skills`), but it ignores plugin `dependencies`, so bundle packs install empty that way. The installer covers them.
-
-### Changing the answer-style and diagrams-first rules
-
-[`plugins/mermaid/hooks/diagrams-first.sh`](plugins/mermaid/hooks/diagrams-first.sh) is the only file to edit. Then:
-
-1. Commit and push.
-2. Delta and Freehand: from this repository, run `harness/install.sh -g -a "delta freehand" mermaid`.
-3. Claude Code: run `claude plugin marketplace update gautier-skills`, then `claude plugin update mermaid@gautier-skills`.
-4. Codex: run `codex plugin marketplace upgrade gautier-skills`. Codex skips the hook until you trust it with `/hooks`, and asks again if the hook definition changes.
-
-Start new sessions to pick up the change.
 
 ## License
 
