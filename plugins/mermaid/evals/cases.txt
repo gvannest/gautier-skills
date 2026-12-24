@@ -1,0 +1,11 @@
+sequence | Explain how an OAuth 2.0 authorization code login with PKCE works between a mobile app, the browser, the authorization server and the API.
+sequence | What happens between the shop, Stripe and the customer's bank when a card payment needs 3D Secure?
+state | Explain the life of an online shop order, from cart to delivered, including cancellation and refund.
+state | What can happen to a SaaS subscription between the free trial and its end?
+flowchart | How does a CI pipeline decide whether a pull request can be deployed to production?
+flowchart | What are the main parts of a typical web app with a React front end, an API, a worker, a queue and a Postgres database, and how do they fit together?
+er | How would you model the data for a driving school with students, instructors, lessons and payments?
+gantt | Plan a 6-week website redesign: discovery 1 week, design 2 weeks, build 3 weeks overlapping design by 1 week, launch at the end.
+table | What are the differences between Postgres, MySQL and SQLite?
+none | What does HTTP status 404 mean?
+none | Which port does Postgres use by default?

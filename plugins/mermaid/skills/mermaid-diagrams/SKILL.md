@@ -8,6 +8,10 @@ description: Use when explaining how something works, or when the user asks to c
 Draw diagrams directly in the chat reply, in a fenced `mermaid` block.
 Use another tool or format only if the user asks for it.
 
+An explanation of calls, steps, states or structure needs a diagram, even when
+the user does not ask for one: do not put it in a table instead. A short fact
+needs neither, just a sentence.
+
 ## Choose the type
 
 Start from the question the reader needs answered:
@@ -17,7 +21,7 @@ Start from the question the reader needs answered:
 | Who calls whom, in what order? | Sequence |
 | What are the steps, decisions or data flows? | Flowchart |
 | What are the parts and boundaries of the system? | Flowchart with subgraphs |
-| Which states can it be in, and what changes them? | State |
+| What is the life of one thing (order, subscription, ticket): its states and what changes them? | State |
 | How is the data related? | ER |
 | Who owns each step? | Swimlanes |
 | What happens when? | Gantt with durations, timeline without |

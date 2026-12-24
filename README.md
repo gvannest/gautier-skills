@@ -12,6 +12,10 @@ Own skills:
 | `react` | react-best-practices |
 | `mermaid` | mermaid-diagrams |
 
+After changing `mermaid-diagrams`, install it, then run
+`plugins/mermaid/evals/run.sh <freehand|codex|claude>` to check that each kind of
+question still gets the right diagram. Add a case in `cases.txt` when one goes wrong.
+
 Third-party skills, always fetched from their authors (nothing is copied here):
 
 | Pack | What it pulls in | Extra marketplace to declare |
