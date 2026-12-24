@@ -12,7 +12,7 @@ Own skills:
 | `react` | react-best-practices |
 | `diagrams` | diagrams |
 
-After changing `diagrams`, install it, then run
+After changing `diagrams`, run
 `plugins/diagrams/evals/run.sh <freehand|codex|claude>` to check that each kind of
 question still gets the right diagram. Add a case in `cases.txt` when one goes wrong.
 
@@ -117,7 +117,7 @@ Each part of a pack goes where those harnesses read it:
 | Skills, own and upstream | [`npx skills`](https://github.com/vercel-labs/skills) | `.agents/skills/` (all of them read it), plus `skills-lock.json` |
 | MCP servers (`context7`, `postgres`, `playwright`) | [`npx add-mcp`](https://github.com/neon-solutions/add-mcp) | `.codex/config.toml`, `opencode.jsonc`, `.pi/mcp.json`, `.cursor/mcp.json`, `.gemini/settings.json` |
 
-Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. Delta and Freehand get own skills only, and only with `-g` (`~/.agents/skills/` and `~/.freehand/skills/`). Codex also reads `~/.agents/skills/`, and so does Claude Code where `~/.claude/skills` links to it, so a skill they already have from a plugin is listed twice there. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
+Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. Delta and Freehand get own skills only, and only with `-g`, as links from `~/.agents/skills/` and `~/.freehand/skills/` to this checkout. Codex also reads `~/.agents/skills/`, and so does Claude Code where `~/.claude/skills` links to it, so a skill they already have from a plugin is listed twice there. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
 
 Bundles are resolved to their upstream repos inside the script, so keep its `install_pack` table in step with `marketplace.json` when you add a pack. Update installed skills with `npx skills update`.
 
@@ -127,6 +127,16 @@ What doesn't carry over from Claude Code:
 - **pstack agents**: only pstack's skills install.
 
 Codex can also read the marketplace directly (`codex plugin marketplace add gvannest/gautier-skills`), but it ignores plugin `dependencies`, so bundle packs install empty that way. The installer covers them.
+
+## Personal setup
+
+[`global/AGENTS.md`](global/AGENTS.md) holds the personal instructions of every harness on this Mac. One command links it, and the `diagrams` skill, where Claude Code, Codex, Delta and Freehand read them:
+
+```bash
+harness/install.sh -g -a "delta freehand" diagrams
+```
+
+The links point into this checkout, so an edit here applies to the next session of every harness, committed or not. Run the command again if the checkout moves, or on a new Mac. It never replaces a real file: move an existing one away first. Claude Code finds the skill where `~/.claude/skills` links to `~/.agents/skills`.
 
 ## License
 

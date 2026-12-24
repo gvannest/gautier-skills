@@ -43,7 +43,8 @@ Use the first row that applies:
 | Anywhere else, or the SVG failed | Fenced `mermaid` block instead |
 
 Save files in the session's scratch folder, else in `/tmp`, never in the
-project. Name them by type and topic, such as `sequence-oauth-login.svg`.
+project. Start every file name with the diagram type, `visualize` files too:
+`sequence-oauth-login.svg`, `flowchart-web-app.html`.
 
 ## Draw it
 

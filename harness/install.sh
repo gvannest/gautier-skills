@@ -19,9 +19,13 @@
 #                                   agent's own skills folder)
 #   MCP     -> npx add-mcp         (neon-solutions/add-mcp; each agent's MCP config)
 # The two npx tools don't know Delta and Freehand, so with -g the script itself
-# copies own skills into the personal skills folder each one reads
-# (~/.agents/skills, ~/.freehand/skills). In a project, both read the skills
-# other agents install in .agents/skills.
+# links own skills into the personal skills folder each one reads
+# (~/.agents/skills, also read by Claude Code and Codex, and ~/.freehand/skills).
+# In a project, both read the skills other agents install in .agents/skills.
+#
+# With -g it also links global/AGENTS.md as the personal instructions of Claude
+# Code, Codex, Delta and Freehand. Links point into this checkout: keep it in
+# place, and run this again if it moves.
 #
 # Environment:
 #   GAUTIER_SKILLS_SOURCE  where own packs come from (default gvannest/gautier-skills;
@@ -71,16 +75,32 @@ agent_flags() {
   done
 }
 
-# copy_skills <folder> <skill>...   copy own skills from this checkout
-copy_skills() {
+# link <source> <target>   never replaces a real file or folder
+link() {
+  if [ -e "$2" ] && [ ! -L "$2" ]; then
+    echo "  $2 exists and is not a link: move it away first" >&2
+    FAILED="$FAILED|link $2"; return
+  fi
+  echo "+ link $2 -> $1"
+  [ -n "$DRY" ] && return
+  mkdir -p "$(dirname "$2")" && ln -sfn "$1" "$2" || FAILED="$FAILED|link $2"
+}
+
+link_instructions() {
+  local target
+  for target in "$HOME/.claude/CLAUDE.md" "${CODEX_HOME:-$HOME/.codex}/AGENTS.md" \
+                "$HOME/.config/delta/AGENTS.md" "${FREEHAND_HOME:-$HOME/.freehand}/AGENTS.md"; do
+    link "$ROOT/global/AGENTS.md" "$target"
+  done
+}
+
+# link_skills <folder> <skill>...   link own skills from this checkout
+link_skills() {
   local dest="$1" name dir; shift
   for name in "$@"; do
     for dir in "$ROOT"/plugins/*/skills/"$name"; do
       [ -f "$dir/SKILL.md" ] || continue
-      echo "+ skill $name -> $dest/$name"
-      [ -n "$DRY" ] && continue
-      mkdir -p "$dest" && rm -rf "${dest:?}/$name" && cp -R "$dir" "$dest/$name" ||
-        FAILED="$FAILED|copy skill $name to $dest"
+      link "$dir" "$dest/$name"
     done
   done
 }
@@ -89,8 +109,8 @@ copy_skills() {
 skills() {
   local src="$1"; shift
   if [ -n "$GLOBAL" ] && [ "$src" = "$OWN" ]; then
-    case " $AGENTS " in *" delta "*) copy_skills "$HOME/.agents/skills" "$@" ;; esac
-    case " $AGENTS " in *" freehand "*) copy_skills "${FREEHAND_HOME:-$HOME/.freehand}/skills" "$@" ;; esac
+    case " $AGENTS " in *" delta "*) link_skills "$HOME/.agents/skills" "$@" ;; esac
+    case " $AGENTS " in *" freehand "*) link_skills "${FREEHAND_HOME:-$HOME/.freehand}/skills" "$@" ;; esac
   fi
   local flags=(); while IFS= read -r f; do flags+=("$f"); done < <(agent_flags)
   [ ${#flags[@]} -gt 0 ] || { echo "  skills from $src: npx skills skipped, it doesn't know $AGENTS"; return 0; }
@@ -153,6 +173,7 @@ done
 PACKS="$(echo $PACKS | tr ' ' '\n' | awk 'NF && !seen[$0]++' | tr '\n' ' ')"
 echo "== packs: $PACKS| agents: $AGENTS | scope: $([ -n "$GLOBAL" ] && echo global || echo project)"
 
+[ -n "$GLOBAL" ] && link_instructions
 for p in $PACKS; do install_pack "$p"; done
 
 if [ -n "$FAILED" ]; then
