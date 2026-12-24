@@ -33,9 +33,14 @@ If none fits, read [the selection catalog](references/diagram-selection.md).
 
 - Answer one question per diagram; split separate questions into several.
 - Use short labels, in double quotes when they contain punctuation.
-- Leave out colors and styles unless they carry meaning.
-- When showing a proposed change, mark which components are new, updated or
-  unchanged, and add a small legend.
+- In a flowchart, color boxes by role, such as own system, external service or
+  data store: same role, same color, four colors at most. Set the text color
+  too, so it stays readable in light and dark mode.
+- Explain the colors in a small `Legend` subgraph, one box per color. If all
+  boxes have the same role, give them all one color and skip the legend.
+- Style every subgraph frame `fill:none,stroke:#888`: many renderers otherwise
+  pick random colors for what you leave unstyled.
+- For a proposed change, color by new, updated and unchanged instead.
 - For a real system, check the code or docs first. Never invent a component.
 - Add only the text needed to understand the diagram.
 
