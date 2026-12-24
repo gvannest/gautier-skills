@@ -1,6 +1,7 @@
 #!/bin/bash
 # Installs gautier-skills packs into non-Claude agent harnesses: Codex,
-# OpenCode, Pi, Cursor, Gemini CLI (and any agent the two tools below know).
+# OpenCode, Pi, Cursor, Gemini CLI, Delta, Freehand (and any agent the two tools
+# below know).
 # Claude Code keeps using the plugin marketplace; this is the path for the rest.
 #
 #   harness/install.sh [options] <profile|pack>...
@@ -9,7 +10,7 @@
 #   <pack>      a single pack name (design, mermaid, context7, ...)
 #
 #   -g, --global      install for the user instead of the current project
-#   -a, --agents "x y" target agents (default: codex opencode pi cursor gemini-cli)
+#   -a, --agents "x y" target agents (default: codex opencode pi cursor gemini-cli delta freehand)
 #   -n, --dry-run     print the commands without running them
 #   -h, --help        show this help
 #
@@ -19,6 +20,8 @@
 #   MCP     -> npx add-mcp         (neon-solutions/add-mcp; each agent's MCP config)
 #   rule    -> a marked block in AGENTS.md (project) or each agent's global
 #              instructions file (-g); stands in for the Claude Code hook
+# Delta and Freehand get the rule only: the two npx tools don't know them. In a
+# project, both still read the skills other agents install in .agents/skills.
 #
 # Environment:
 #   GAUTIER_SKILLS_SOURCE  where own packs come from (default gvannest/gautier-skills;
@@ -31,7 +34,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OWN="${GAUTIER_SKILLS_SOURCE:-gvannest/gautier-skills}"
 SKILLS_CLI="${SKILLS_CLI:-skills@latest}"
 ADD_MCP_CLI="${ADD_MCP_CLI:-add-mcp@latest}"
-AGENTS="codex opencode pi cursor gemini-cli"
+AGENTS="codex opencode pi cursor gemini-cli delta freehand"
 GLOBAL=""
 DRY=""
 NAMES=""
@@ -61,12 +64,18 @@ run() {
   "$@" || { echo "  failed: $*" >&2; FAILED="$FAILED|$*"; }
 }
 
-agent_flags() { for a in $AGENTS; do printf -- '-a\n%s\n' "$a"; done; }
+# Flags for the npx tools, minus the agents they don't know.
+agent_flags() {
+  for a in $AGENTS; do
+    case "$a" in delta|freehand) ;; *) printf -- '-a\n%s\n' "$a" ;; esac
+  done
+}
 
 # skills <source> <skill>...   ('*' = every skill the source holds)
 skills() {
   local src="$1"; shift
   local flags=(); while IFS= read -r f; do flags+=("$f"); done < <(agent_flags)
+  [ ${#flags[@]} -gt 0 ] || { echo "  skills from $src: skipped for $AGENTS"; return 0; }
   run npx -y "$SKILLS_CLI" add "$src" --skill "$@" "${flags[@]}" $GLOBAL -y
 }
 
@@ -74,6 +83,7 @@ skills() {
 mcp() {
   local name="$1" target="$2"; shift 2
   local flags=(); while IFS= read -r f; do flags+=("$f"); done < <(agent_flags)
+  [ ${#flags[@]} -gt 0 ] || { echo "  MCP server $name: skipped for $AGENTS"; return 0; }
   run npx -y "$ADD_MCP_CLI" "$target" --name "$name" "$@" "${flags[@]}" $GLOBAL -y
 }
 
@@ -128,7 +138,7 @@ echo "== packs: $PACKS| agents: $AGENTS | scope: $([ -n "$GLOBAL" ] && echo glob
 RULE=""
 for p in $PACKS; do install_pack "$p"; done
 
-# The diagrams-first rule, from the same text the Claude Code hook prints,
+# The answer-style and diagrams-first rules, from the same text the Claude Code hook prints,
 # with the plugin-namespaced skill name made plain.
 write_rule() {
   local file="$1" begin="<!-- gautier-skills:diagrams-first -->" end="<!-- /gautier-skills:diagrams-first -->"
@@ -148,7 +158,7 @@ write_rule() {
 
 if [ -n "$RULE" ]; then
   if [ -z "$GLOBAL" ]; then
-    # Codex, OpenCode, Pi and Cursor read AGENTS.md; Gemini CLI reads GEMINI.md.
+    # Codex, OpenCode, Pi, Cursor, Delta and Freehand read AGENTS.md; Gemini CLI reads GEMINI.md.
     write_rule "$PWD/AGENTS.md"
     case " $AGENTS " in *" gemini-cli "*) write_rule "$PWD/GEMINI.md" ;; esac
   else
@@ -158,6 +168,8 @@ if [ -n "$RULE" ]; then
         opencode) write_rule "$HOME/.config/opencode/AGENTS.md" ;;
         pi) write_rule "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/AGENTS.md" ;;
         gemini-cli) write_rule "$HOME/.gemini/GEMINI.md" ;;
+        delta) write_rule "$HOME/.config/delta/AGENTS.md" ;;
+        freehand) write_rule "${FREEHAND_HOME:-$HOME/.freehand}/AGENTS.md" ;;
         cursor) echo "  cursor has no global rules file: paste the rule into Cursor Settings > Rules" ;;
       esac
     done

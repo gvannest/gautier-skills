@@ -1,6 +1,6 @@
 # gautier-skills
 
-My agent skills, published as a Claude Code plugin marketplace. Each skill set is a pack, and each project turns on only the packs it needs. For Codex, OpenCode, Pi, Cursor and Gemini CLI, use the installer described in [Other harnesses](#other-harnesses).
+My agent skills, published as a Claude Code plugin marketplace. Each skill set is a pack, and each project turns on only the packs it needs. For Codex, OpenCode, Pi, Cursor, Gemini CLI, Delta and Freehand, use the installer described in [Other harnesses](#other-harnesses).
 
 ## Packs
 
@@ -35,7 +35,7 @@ Third-party skills, always fetched from their authors (nothing is copied here):
 
 ### Diagrams-first rule
 
-The `mermaid` pack also carries a `SessionStart` hook ([`plugins/mermaid/hooks/`](plugins/mermaid/hooks/)) that tell the agent to explain with diagrams first and use text only to support them. Short facts, code changes and yes/no answers are the exceptions. The agent draws SVG diagrams with the visualize tools (`read_me`, then `show_widget`), and falls back to a Mermaid block plus the `mermaid-diagrams` skill only when that tool is absent, as in cloud sessions, the bare CLI or evals. The rule also makes the agent pick the diagram shape from the question (sequence for interactions, state for lifecycles, Gantt for schedules, ER for data models, and so on) instead of drawing a flowchart by default.
+The `mermaid` pack also carries a `SessionStart` hook ([`plugins/mermaid/hooks/`](plugins/mermaid/hooks/)) that tells the agent to answer concisely in clear, correct sentences, and to explain with diagrams first, using text only to support them. Short facts, code changes and yes/no answers are the exceptions. The agent draws SVG diagrams with the visualize tools (`read_me`, then `show_widget`), and falls back to a Mermaid block plus the `mermaid-diagrams` skill only when that tool is absent, as in cloud sessions, the bare CLI or evals. The rule also makes the agent pick the diagram shape from the question (sequence for interactions, state for lifecycles, Gantt for schedules, ER for data models, and so on) instead of drawing a flowchart by default.
 
 | Hook | When | What it injects |
 |---|---|---|
@@ -116,7 +116,7 @@ The desktop app doesn't read shell files like `.zshrc`, so put laptop values in 
 
 ## Other harnesses
 
-[`harness/install.sh`](harness/install.sh) installs packs into Codex, OpenCode, Pi, Cursor and Gemini CLI. It uses the same profile names as cloud ([`cloud/profiles/`](cloud/profiles/)) or single pack names, and works per project by default:
+[`harness/install.sh`](harness/install.sh) installs packs into Codex, OpenCode, Pi, Cursor, Gemini CLI, Delta and Freehand. It uses the same profile names as cloud ([`cloud/profiles/`](cloud/profiles/)) or single pack names, and works per project by default:
 
 ```bash
 git clone https://github.com/gvannest/gautier-skills.git ~/gautier-skills
@@ -128,11 +128,11 @@ Each part of a pack goes where those harnesses read it:
 
 | Pack part | Tool | Lands in (project scope) |
 |---|---|---|
-| Skills, own and upstream | [`npx skills`](https://github.com/vercel-labs/skills) | `.agents/skills/` (all five read it), plus `skills-lock.json` |
+| Skills, own and upstream | [`npx skills`](https://github.com/vercel-labs/skills) | `.agents/skills/` (all of them read it), plus `skills-lock.json` |
 | MCP servers (`context7`, `postgres`, `playwright`) | [`npx add-mcp`](https://github.com/neon-solutions/add-mcp) | `.codex/config.toml`, `opencode.jsonc`, `.pi/mcp.json`, `.cursor/mcp.json`, `.gemini/settings.json` |
-| Diagrams-first rule (`mermaid`) | the script itself | a marked block in `AGENTS.md` and `GEMINI.md`, replaced on rerun |
+| Answer-style and diagrams-first rules (`mermaid`) | the script itself | a marked block in `AGENTS.md` and `GEMINI.md`, replaced on rerun |
 
-Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`, the rule in each agent's global instructions file; Cursor has none, so paste it into its settings). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
+Options: `-g` installs for the user instead of the project (skills in `~/.agents/skills`, the rule in each agent's global instructions file; Cursor has none, so paste it into its settings). `-a "codex pi"` limits the agents. `-n` prints the commands without running them. Delta and Freehand get only the rule from the script: with `-g`, it goes to `~/.config/delta/AGENTS.md` and `~/.freehand/AGENTS.md`. After changing the rule, rerun `harness/install.sh -g -a "delta freehand" mermaid`. `GAUTIER_SKILLS_SOURCE=~/gautier-skills` installs own packs from a local checkout, to try unpushed changes.
 
 Bundles are resolved to their upstream repos inside the script, so keep its `install_pack` table in step with `marketplace.json` when you add a pack. Update installed skills with `npx skills update`.
 
