@@ -25,6 +25,7 @@ We will refine this skill as we use it
 - Use Google Modern Web guidance skill
 - Feature flags
 - supprimer supprimer supprimer la docs, AGENTS.md, comments, etc => simplifier simplifier simplifier
+- no-comments. at all
 - Simplifier la codebase
 - Test setup : one testContainer per external system,up for the whole tests; down at the end. Super fast
 - Cloudflare security audit skill
@@ -32,7 +33,7 @@ We will refine this skill as we use it
 - No secrets or PII can leak in logs, or clear in the database, or any other outputs ?
 - Use BigDecimal wherever there are calculations
 
-### Select one module / file and dig into it:
+### Select one module / file and dig into it (sampling):
 - Low coupling and high cohesion (What changes together must be together)
 - Deep modules and shallow API => module only exercised via its public api (even by test)
 - Functional core if domain complexity
