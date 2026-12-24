@@ -13,16 +13,19 @@ HARNESS="${1:-}"
 ask() {
   case "$HARNESS" in
     freehand) freehand -p "$1" ;;
-    codex) codex exec --ephemeral --skip-git-repo-check -s read-only "$1" ;;
+    codex) codex exec --ephemeral --skip-git-repo-check -s workspace-write "$1" ;;
     claude) claude -p --no-session-persistence "$1" ;;
   esac
 }
 
 has_table() { grep -qE '^ *\|[ :|-]*---' "$1"; }
 
-# The first diagram's type, else "table", else "none".
+# The first diagram's type, else "table", else "none". The skill names image
+# files by type, such as sequence-oauth-login.svg.
 kind() {
   local type
+  type="$(grep -oE '/(sequence|state|flowchart|er|gantt|timeline|swimlanes)-[^/ )"]*\.(svg|png|html)' "$1" | head -1)"
+  if [ -n "$type" ]; then type="${type#/}"; echo "${type%%-*}"; return; fi
   type="$(awk 'on && NF && $1 !~ /^%%/ {print $1; exit} /^ *```mermaid/ {on=1}' "$1")"
   case "$type" in
     sequenceDiagram) echo sequence ;;

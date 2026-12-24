@@ -1,0 +1,6 @@
+interface:
+  display_name: "Diagrams"
+  short_description: "Choose and draw the right diagram in the chat"
+  default_prompt: "Use $diagrams to choose and draw the diagram that best explains this."
+policy:
+  allow_implicit_invocation: true

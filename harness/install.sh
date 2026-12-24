@@ -111,7 +111,7 @@ install_pack() {
   case "$1" in
     design)  skills "$OWN" engineering-design feature-design-approach gardening gautier-implement-feature agent-text-audit pull-request ;;
     react)   skills "$OWN" react-best-practices ;;
-    mermaid) skills "$OWN" mermaid-diagrams ;;
+    mermaid) skills "$OWN" diagrams ;;
     pocock)  skills mattpocock/skills '*' ;;
     railway) skills https://github.com/railwayapp/railway-skills/tree/main/plugins/railway '*' ;;
     security) skills trailofbits/skills-curated openai-security-best-practices openai-security-ownership-map ;;

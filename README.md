@@ -10,9 +10,9 @@ Own skills:
 |---|---|
 | `design` | engineering-design, feature-design-approach, gardening, gautier-implement-feature, agent-text-audit, pull-request |
 | `react` | react-best-practices |
-| `mermaid` | mermaid-diagrams |
+| `mermaid` | diagrams |
 
-After changing `mermaid-diagrams`, install it, then run
+After changing `diagrams`, install it, then run
 `plugins/mermaid/evals/run.sh <freehand|codex|claude>` to check that each kind of
 question still gets the right diagram. Add a case in `cases.txt` when one goes wrong.
 
