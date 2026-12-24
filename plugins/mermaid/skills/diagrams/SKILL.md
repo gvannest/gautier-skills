@@ -5,8 +5,10 @@ description: Use when explaining how something works, or when the user asks to c
 
 # Diagrams
 
-Draw diagrams as SVG and show them in the chat reply. Use Mermaid only when the
-app cannot show an SVG. Use another format only if the user asks for it.
+- In a chat reply: draw an SVG. Use Mermaid only when the app cannot show one.
+- In a Markdown file: always write a `mermaid` block, never an SVG.
+
+Use another format only if the user asks for it.
 
 An explanation of calls, steps, states or structure needs a diagram, even when
 the user does not ask for one: do not put it in a table instead. A short fact
@@ -29,7 +31,7 @@ Start from the question the reader needs answered:
 
 If none fits, read [the selection catalog](references/diagram-selection.md).
 
-## Show it
+## Show it in the chat
 
 Use the first row that applies:
 
@@ -67,5 +69,6 @@ For an SVG:
 
 ## Save it
 
-When the user asks to save the session or a diagram as a document, save the SVG
-next to the Markdown file and embed it there. Copy `mermaid` blocks as they are.
+When the user asks to save the session or a diagram as a document, redraw each
+SVG as a `mermaid` block in the Markdown file, with the same content and colors
+(`classDef`). Do not save or embed the SVG.
