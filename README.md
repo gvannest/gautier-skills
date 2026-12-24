@@ -10,10 +10,10 @@ Own skills:
 |---|---|
 | `design` | engineering-design, feature-design-approach, gardening, gautier-implement-feature, agent-text-audit, pull-request |
 | `react` | react-best-practices |
-| `mermaid` | diagrams |
+| `diagrams` | diagrams |
 
 After changing `diagrams`, install it, then run
-`plugins/mermaid/evals/run.sh <freehand|codex|claude>` to check that each kind of
+`plugins/diagrams/evals/run.sh <freehand|codex|claude>` to check that each kind of
 question still gets the right diagram. Add a case in `cases.txt` when one goes wrong.
 
 Third-party skills, always fetched from their authors (nothing is copied here):
@@ -67,7 +67,7 @@ Add to the project's `.claude/settings.json`, keeping only the packs it needs:
   },
   "enabledPlugins": {
     "design@gautier-skills": true,
-    "mermaid@gautier-skills": true,
+    "diagrams@gautier-skills": true,
     "security@gautier-skills": true
   }
 }

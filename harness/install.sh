@@ -7,7 +7,7 @@
 #   harness/install.sh [options] <profile|pack>...
 #
 #   <profile>   a name from cloud/profiles/ (notes, react-native, ...)
-#   <pack>      a single pack name (design, mermaid, context7, ...)
+#   <pack>      a single pack name (design, diagrams, context7, ...)
 #
 #   -g, --global      install for the user instead of the current project
 #   -a, --agents "x y" target agents (default: codex opencode pi cursor gemini-cli delta freehand)
@@ -111,7 +111,7 @@ install_pack() {
   case "$1" in
     design)  skills "$OWN" engineering-design feature-design-approach gardening gautier-implement-feature agent-text-audit pull-request ;;
     react)   skills "$OWN" react-best-practices ;;
-    mermaid) skills "$OWN" diagrams ;;
+    diagrams) skills "$OWN" diagrams ;;
     pocock)  skills mattpocock/skills '*' ;;
     railway) skills https://github.com/railwayapp/railway-skills/tree/main/plugins/railway '*' ;;
     security) skills trailofbits/skills-curated openai-security-best-practices openai-security-ownership-map ;;

@@ -20,16 +20,16 @@ Core profiles hold what a kind of work always needs. Extras are single packs to 
 
 | `PROFILE` | Packs | Kind |
 |---|---|---|
-| `react-native` | callstack, vercel-react-native, react, mermaid, context7 | core |
-| `react-nextjs` | vercel, nextjs, react, mermaid, context7 | core |
-| `notes` | pocock, mermaid, context7 | core |
+| `react-native` | callstack, vercel-react-native, react, diagrams, context7 | core |
+| `react-nextjs` | vercel, nextjs, react, diagrams, context7 | core |
+| `notes` | pocock, diagrams, context7 | core |
 | `pocock` | pocock | extra |
 | `design` | design | extra |
 | `impeccable` | impeccable | extra |
 | `ibelick` | ibelick | extra |
 | `pstack` | pstack | extra |
 | `modern-web` | modern-web | extra |
-| `mermaid` | mermaid | extra |
+| `diagrams` | diagrams | extra |
 | `postgres` | postgres (pg-aiguide router skill + docs MCP server) | extra |
 
 A profile whose pack brings a remote MCP server needs that server's host in the environment's allowed domains, since **Limited** network access only reaches the default allowlist. Every core profile includes `context7`, so allow `mcp.context7.com` in each environment; for `postgres`, also allow `mcp.tigerdata.com`.

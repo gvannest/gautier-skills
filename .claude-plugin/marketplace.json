@@ -16,9 +16,9 @@
       "description": "Core React correctness and design rules."
     },
     {
-      "name": "mermaid",
-      "source": "./plugins/mermaid",
-      "description": "Choosing, writing and reviewing Mermaid diagrams."
+      "name": "diagrams",
+      "source": "./plugins/diagrams",
+      "description": "Choosing, drawing and reviewing diagrams."
     },
     {
       "name": "pocock",
