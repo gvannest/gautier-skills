@@ -18,6 +18,8 @@ ask() {
   esac
 }
 
+has_table() { grep -qE '^ *\|[ :|-]*---' "$1"; }
+
 # The first diagram's type, else "table", else "none".
 kind() {
   local type
@@ -27,7 +29,7 @@ kind() {
     stateDiagram*) echo state ;;
     flowchart|graph) echo flowchart ;;
     erDiagram) echo er ;;
-    "") grep -qE '^ *\|[ :|-]*---' "$1" && echo table || echo none ;;
+    "") has_table "$1" && echo table || echo none ;;
     *) echo "$type" ;;
   esac
 }
@@ -45,6 +47,8 @@ wait
 n=0; failed=0
 while IFS= read -r line; do
   n=$((n + 1)); want="${line%% | *}"; got="$(kind "$OUT/$n.md")"
+  # A comparison may add a diagram, as long as it has its table.
+  [ "$want" = table ] && has_table "$OUT/$n.md" && got=table
   [ -s "$OUT/$n.md" ] || got="no reply"
   if [ "$got" = "$want" ]; then mark=PASS; else mark=FAIL; failed=$((failed + 1)); fi
   printf '%s  want %-9s got %-9s %s\n' "$mark" "$want" "$got" "$(echo "${line#* | }" | cut -c1-70)"
